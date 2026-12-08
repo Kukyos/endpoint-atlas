@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { templatePath, endpointKey, inScope, normalizeDomain, probeVerdict, passiveVerdict, graphMetrics, redactHeaders } from '../ext/lib/model.js';
+import { templatePath, endpointKey, inScope, normalizeDomain, probeVerdict, passiveVerdict, graphMetrics, redactHeaders, carriesSession, toHar } from '../ext/lib/model.js';
 
 test('path templating collapses ids', () => {
   assert.equal(templatePath('/api/orders/8812/items'), '/api/orders/:id/items');
@@ -44,6 +44,22 @@ test('density and hubs', () => {
   assert.equal(m.edges, 2);
   assert.equal(m.density, 2 / 6);
   assert.equal(m.hubs[0].key, 'a');
+});
+
+test('credential headers without an x- prefix still count as a session', () => {
+  for (const name of ['auth-token', 'api-key', 'apikey', 'session-id', 'access-token', 'X-JWT', 'Authorization', 'Cookie'])
+    assert.ok(carriesSession([{ name, value: 'v' }]), name);
+  for (const name of ['accept', 'x-requested-with', 'content-type', 'sec-fetch-mode'])
+    assert.ok(!carriesSession([{ name, value: 'v' }]), name);
+});
+
+test('HAR export redacts', () => {
+  const har = toHar([{ ts: 0, url: 'https://a.com/x?q=1', method: 'GET', status: 200, key: 'GET a.com/x', type: 'xmlhttprequest', tabId: 1,
+    reqHeaders: [{ name: 'Authorization', value: 'Bearer abc' }], resHeaders: [{ name: 'Content-Type', value: 'application/json' }] }], true);
+  const e = har.log.entries[0];
+  assert.equal(e.request.headers[0].value, '<redacted>');
+  assert.equal(e.request.queryString[0].name, 'q');
+  assert.equal(e.response.content.mimeType, 'application/json');
 });
 
 test('redaction keeps names, hides values', () => {

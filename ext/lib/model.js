@@ -51,8 +51,9 @@ export function kindOf(type, path) {
 }
 
 // headers that carry a session or credential
-export const CRED_HEADER = /^(cookie|authorization|proxy-authorization|x-[\w-]*(token|auth|key|session)[\w-]*)$/i;
-export const SECRET_HEADER = /^(cookie|set-cookie|authorization|proxy-authorization|x-[\w-]*(token|auth|key|session|csrf)[\w-]*)$/i;
+// Deliberately broad: missing a credential header would turn into a false "Open" verdict.
+export const CRED_HEADER = /^cookie$|token|auth|session|api-?key|jwt|csrf|secret|signature/i;
+export const SECRET_HEADER = /^(set-)?cookie$|token|auth|session|api-?key|jwt|csrf|secret|signature/i;
 
 export function carriesSession(headers = []) {
   return headers.some((h) => CRED_HEADER.test(h.name) && h.value !== '');
@@ -96,6 +97,21 @@ export function probeVerdict(a1, a2, b, observedOk) {
 
 export function verdictOf(ep) {
   return ep.probe || passiveVerdict(ep);
+}
+
+// Per-request log -> HAR 1.2. Bodies are never stored, so content size is 0.
+export function toHar(log, redact) {
+  const h = (hs) => (redact ? redactHeaders(hs) : hs).map(({ name, value }) => ({ name, value: value ?? '' }));
+  return { log: { version: '1.2', creator: { name: 'Endpoint Atlas', version: '0.1.0' }, entries: log.map((e) => {
+    const u = new URL(e.url);
+    return {
+      startedDateTime: new Date(e.ts).toISOString(), time: 0,
+      request: { method: e.method, url: e.url, httpVersion: '', headers: h(e.reqHeaders), queryString: [...u.searchParams].map(([name, value]) => ({ name, value })), cookies: [], headersSize: -1, bodySize: -1 },
+      response: { status: e.status, statusText: '', httpVersion: '', headers: h(e.resHeaders), cookies: [], content: { size: 0, mimeType: (e.resHeaders.find((x) => /^content-type$/i.test(x.name)) || {}).value || '' }, redirectURL: e.redirectUrl || '', headersSize: -1, bodySize: -1 },
+      cache: {}, timings: { send: 0, wait: 0, receive: 0 },
+      _endpoint: e.key, _type: e.type, _tabId: e.tabId,
+    };
+  }) } };
 }
 
 // Directed density over the visible graph: E / (N * (N - 1)).

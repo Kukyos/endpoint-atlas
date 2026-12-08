@@ -6,17 +6,42 @@ const tabs = {};      // tabId -> current page endpoint key (mirrored to storage
 const chains = {};    // requestId -> previous hop key (redirect chains)
 const pending = {};   // requestId -> request headers
 
+// Every single request is also kept, in chunks of 500 so each write stays small.
+// ponytail: hard cap of 40 chunks (20,000 requests) per domain; logging stops there and the map says so.
+const CHUNK = 500, MAX_CHUNKS = 40;
+const L = { meta: { chunks: 0, total: 0, full: false }, cur: [] };
+
 const ready = (async () => {
-  const st = await chrome.storage.local.get(['domain', 'recording', 'endpoints', 'edges']);
+  const st = await chrome.storage.local.get(['domain', 'recording', 'endpoints', 'edges', 'logMeta']);
   Object.assign(S, { domain: st.domain || '', recording: !!st.recording, endpoints: st.endpoints || {}, edges: st.edges || {} });
+  if (st.logMeta) { L.meta = st.logMeta; L.cur = (await chrome.storage.local.get(`log:${L.meta.chunks - 1}`))[`log:${L.meta.chunks - 1}`] || []; }
   Object.assign(tabs, (await chrome.storage.session.get('tabs')).tabs || {});
 })();
+
+function logRequest(entry) {
+  if (L.meta.full) return;
+  if (!L.meta.chunks || L.cur.length >= CHUNK) {
+    if (L.meta.chunks) chrome.storage.local.set({ [`log:${L.meta.chunks - 1}`]: L.cur }); // seal the full chunk
+    if (L.meta.chunks >= MAX_CHUNKS) { L.meta.full = true; return; }
+    L.cur = []; L.meta.chunks++;
+  }
+  L.cur.push(entry); L.meta.total++;
+}
+
+async function clearAll() {
+  const keys = Array.from({ length: L.meta.chunks }, (_, i) => `log:${i}`);
+  S.endpoints = {}; S.edges = {}; L.meta = { chunks: 0, total: 0, full: false }; L.cur = [];
+  await chrome.storage.local.remove(keys);
+  await chrome.storage.local.set({ endpoints: {}, edges: {}, logMeta: L.meta });
+}
 
 let flushTimer;
 function save() {
   clearTimeout(flushTimer);
   flushTimer = setTimeout(() => {
-    chrome.storage.local.set({ endpoints: S.endpoints, edges: S.edges });
+    const set = { endpoints: S.endpoints, edges: S.edges, logMeta: L.meta };
+    if (L.meta.chunks) set[`log:${L.meta.chunks - 1}`] = L.cur;
+    chrome.storage.local.set(set);
     chrome.storage.session.set({ tabs });
   }, 300);
 }
@@ -55,6 +80,8 @@ function touch(key, d, type) {
 
 function record(d, status, responseHeaders) {
   const key = endpointKey(d.method, d.url);
+  logRequest({ ts: d.timeStamp || Date.now(), tabId: d.tabId, type: d.type, method: d.method, url: d.url, status,
+    reqHeaders: pending[d.requestId] || [], resHeaders: responseHeaders || [], redirectUrl: d.redirectUrl, key });
   const ep = touch(key, d, d.type);
   const reqHeaders = pending[d.requestId] || [];
   ep.statuses[status] = (ep.statuses[status] || 0) + 1;
@@ -193,7 +220,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     if (msg.type === 'start') {
       const domain = normalizeDomain(msg.domain);
       if (!domain) return reply({ error: 'Enter a domain like app.example.com' });
-      if (domain !== S.domain) { S.endpoints = {}; S.edges = {}; }
+      if (domain !== S.domain) await clearAll();
       Object.assign(S, { domain, recording: true });
       // seed the current page of every open tab on that domain so the first click has a source
       for (const t of await chrome.tabs.query({})) if (t.url && inScope(t.url, domain)) tabs[t.id] = endpointKey('GET', t.url);
@@ -202,8 +229,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
       S.recording = false;
       await chrome.storage.local.set({ recording: false });
     } else if (msg.type === 'clear') {
-      S.endpoints = {}; S.edges = {};
-      await chrome.storage.local.set({ endpoints: {}, edges: {} });
+      await clearAll();
     } else if (msg.type === 'verify') {
       if (!S.probing) verifyAll(msg.keys);
     }

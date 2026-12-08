@@ -1,4 +1,4 @@
-import { verdictOf, graphMetrics, redactHeaders, CRED_HEADER, SECRET_HEADER } from './lib/model.js';
+import { verdictOf, graphMetrics, redactHeaders, toHar, CRED_HEADER, SECRET_HEADER } from './lib/model.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,7 +13,7 @@ let cy;
 // ---------- data ----------
 
 async function load() {
-  data = { ...data, ...(await chrome.storage.local.get(['domain', 'recording', 'endpoints', 'edges', 'probing'])) };
+  data = { ...data, ...(await chrome.storage.local.get(['domain', 'recording', 'endpoints', 'edges', 'probing', 'logMeta'])) };
   data.endpoints ||= {}; data.edges ||= {};
 }
 
@@ -163,7 +163,8 @@ function renderOverview() {
   const p = data.probing;
   $('panel').innerHTML = `
     <p class="lede">${total} endpoint${total === 1 ? '' : 's'} on ${esc(data.domain || 'no domain yet')}.${c.open ? ` <span class="open">${c.open} answer${c.open === 1 ? 's' : ''} without a session${openApi ? `, ${openApi} of them API calls` : ''}.</span>` : ''}</p>
-    <p class="muted">${data.recording ? 'Recording. Keep using the site.' : 'Not recording.'}${unverified ? ` ${unverified} not verified yet.` : ''}</p>
+    <p class="muted">${data.recording ? 'Recording. Keep using the site.' : 'Not recording.'} ${(data.logMeta?.total || 0).toLocaleString()} requests logged.${unverified ? ` ${unverified} not verified yet.` : ''}</p>
+    ${data.logMeta?.full ? '<p>The request log is full (20,000 requests). The map keeps updating; export and clear to log more.</p>' : ''}
     ${p ? `<p>Verifying ${p.done} of ${p.total}…</p><div class="progress"><span style="width:${(100 * p.done) / Math.max(1, p.total)}%"></span></div>` : ''}
     <h2>Session</h2>
     <div class="filters">${Object.keys(c).map((v) => `<button data-verdict="${v}" aria-pressed="${ui.verdicts.has(v)}"><span class="dot v-${v}"></span><span>${FILTER_NAME[v]}</span><span class="n">${c[v]}</span></button>`).join('')}</div>
@@ -266,13 +267,19 @@ for (const [id, view] of [['tabGraph', 'graph'], ['tabTable', 'table']]) {
 
 $('exportBtn').onclick = () => { const m = $('exportMenu'); m.hidden = !m.hidden; $('exportBtn').setAttribute('aria-expanded', !m.hidden); };
 document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) { $('exportMenu').hidden = true; $('exportBtn').setAttribute('aria-expanded', 'false'); } });
-$('exportMenu').addEventListener('click', (e) => {
+$('exportMenu').addEventListener('click', async (e) => {
   const x = e.target.closest('button')?.dataset.x;
   if (!x) return;
   const redact = $('redact').checked;
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
   const name = `endpoint-atlas_${data.domain}_${stamp}`;
   if (x === 'png') return download(cy.png({ full: true, scale: 2, bg: '#f8f9f6' }), name + '.png');
+  if (x === 'har') {
+    const n = data.logMeta?.chunks || 0;
+    const st = await chrome.storage.local.get(Array.from({ length: n }, (_, i) => `log:${i}`));
+    const log = Array.from({ length: n }, (_, i) => st[`log:${i}`] || []).flat();
+    return download(URL.createObjectURL(new Blob([JSON.stringify(toHar(log, redact), null, 1)], { type: 'application/json' })), name + '.har');
+  }
   const eps = Object.values(data.endpoints);
   const m = graphMetrics(eps.filter((e) => e.kind !== 'static').map((e) => e.key), allEdges());
   if (x === 'json') {
@@ -303,7 +310,11 @@ function render() {
 }
 
 let t;
-chrome.storage.onChanged.addListener(() => { clearTimeout(t); t = setTimeout(async () => { await load(); render(); }, 250); });
+chrome.storage.onChanged.addListener((changes) => {
+  if (Object.keys(changes).every((k) => k.startsWith('log:'))) return; // the raw log does not change the map
+  clearTimeout(t);
+  t = setTimeout(async () => { await load(); render(); }, 250);
+});
 
 initGraph();
 await load();

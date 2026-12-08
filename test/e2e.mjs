@@ -125,6 +125,16 @@ async function fixture() {
   if (leaked) fails++;
   fs.copyFileSync(await dl.path(), path.join(shots, 'sample-export.json'));
 
+  // every request is in the HAR, with headers, and secrets are redacted
+  const [dlh] = await Promise.all([map.waitForEvent('download'), map.click('[data-x="har"]')]);
+  const har = JSON.parse(fs.readFileSync(await dlh.path(), 'utf8'));
+  const hits = Object.values(endpoints).reduce((a, ep) => a + ep.count, 0) - Object.values(endpoints).filter((ep) => ep.spa && !ep.types.main_frame).reduce((a, ep) => a + ep.count, 0);
+  const wallet = har.log.entries.find((e) => e.request.url.endsWith('/api/v2/wallet'));
+  const authz = wallet?.request.headers.find((h) => /^authorization$/i.test(h.name));
+  const harOk = har.log.entries.length >= hits && authz?.value === '<redacted>' && !JSON.stringify(har).match(/sid=[0-9a-f]{8}|Bearer [0-9a-f]{8}/);
+  console.log(`${harOk ? 'PASS' : 'FAIL'}  HAR: ${har.log.entries.length} requests logged (endpoint hits ${hits}), wallet Authorization ${authz?.value ?? 'missing'}`);
+  if (!harOk) fails++;
+
   await ctx.close(); server.close();
   return fails;
 }
@@ -160,7 +170,7 @@ async function real(sites) {
   console.log(JSON.stringify(results, null, 2));
 }
 
-const mode = process.argv[2];
+const mode = process.argv[1].endsWith("e2e.mjs") ? process.argv[2] : "lib";
 if (mode === 'real') {
   const clickFirst = async (p, sel) => { await p.locator(sel).first().click({ timeout: 8000 }); await p.waitForLoadState('domcontentloaded'); await p.waitForTimeout(800); };
   await real([
@@ -178,7 +188,7 @@ if (mode === 'real') {
       await p.goto('https://demo.owasp-juice.shop/#/about'); await p.waitForTimeout(2000);
       await p.goto('https://demo.owasp-juice.shop/#/basket'); await p.waitForTimeout(2000); } },
   ]);
-} else {
+} else if (mode !== "lib") {
   const fails = await fixture();
   process.exit(fails ? 1 : 0);
 }
