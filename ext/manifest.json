@@ -1,11 +1,32 @@
 {
   "manifest_version": 3,
   "name": "Endpoint Atlas",
-  "version": "0.1.0",
-  "description": "Records every endpoint a site uses while you browse it, maps how they connect, and checks which ones need a session.",
-  "permissions": ["webRequest", "webNavigation", "storage", "unlimitedStorage", "tabs"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_popup": "popup.html", "default_title": "Endpoint Atlas", "default_icon": "icon.png" },
-  "icons": { "128": "icon.png" }
+  "version": "0.2.0",
+  "description": "Records every endpoint on the domains you choose (or your admin allows), maps how they connect, checks which need a session, and flags open ones that return valuable data.",
+  "permissions": [
+    "webRequest",
+    "webNavigation",
+    "storage",
+    "unlimitedStorage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Endpoint Atlas",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "storage": {
+    "managed_schema": "managed_schema.json"
+  },
+  "options_page": "options.html"
 }

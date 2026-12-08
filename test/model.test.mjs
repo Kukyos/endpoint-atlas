@@ -66,3 +66,33 @@ test('redaction keeps names, hides values', () => {
   const h = redactHeaders([{ name: 'Cookie', value: 'sid=1' }, { name: 'Accept', value: '*/*' }, { name: 'X-Auth-Token', value: 't' }]);
   assert.deepEqual(h.map((x) => x.value), ['<redacted>', '*/*', '<redacted>']);
 });
+
+import { parseDomains, mergeConfig, detectSensitive, localDecision } from '../ext/lib/model.js';
+
+test('domain lists and scope', () => {
+  assert.deepEqual(parseDomains('a.com, https://www.b.com/x\nc.com a.com'), ['a.com', 'b.com', 'c.com']);
+  assert.ok(inScope('https://api.b.com/', ['a.com', 'b.com']));
+  assert.ok(!inScope('https://evil.com/', ['a.com', 'b.com']));
+});
+
+test('admin policy overrides and locks local settings', () => {
+  const c = mergeConfig({ allowedDomains: ['corp.com'], autoRecord: true }, { domains: ['mine.com'], decisionsUrl: 'https://d' });
+  assert.deepEqual(c.domains, ['corp.com']);
+  assert.equal(c.autoRecord, true);
+  assert.equal(c.decisionsUrl, 'https://d');
+  assert.deepEqual(c.locked.sort(), ['autoRecord', 'domains']);
+  assert.deepEqual(mergeConfig({}, {}).locked, []);
+});
+
+test('local detector finds valuable data and ignores harmless data', () => {
+  assert.ok(localDecision('{"card":"4242 4242 4242 4242"}').valuable);
+  assert.ok(!localDecision('{"id":"1234567812345678"}').valuable, 'non-Luhn digits are not a card');
+  assert.ok(localDecision('{"user":"a@b.com","phone":"+91 9876543210"}').valuable, 'two kinds of PII');
+  assert.ok(!localDecision('{"email":"a@b.com"}').valuable, 'one email alone is not enough');
+  assert.ok(localDecision('{"password":"hunter2"}').valuable);
+  assert.ok(localDecision('aadhaar: 2345 6789 0123').valuable);
+  assert.ok(localDecision('{"pan":"ABCPE1234F"}').valuable);
+  assert.ok(!localDecision('{"products":{"101":"Brass lamp"}}').valuable);
+  assert.ok(!JSON.stringify(localDecision('{"card":"4242424242424242"}')).includes('4242'), 'reason never echoes values');
+  assert.deepEqual(Object.keys(detectSensitive('Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N')), ['token or key']);
+});

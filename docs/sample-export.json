@@ -1,6 +1,8 @@
 {
-  "domain": "localhost",
-  "exportedAt": "2026-12-08T11:14:49.951Z",
+  "domains": [
+    "localhost"
+  ],
+  "exportedAt": "2026-12-08T14:53:30.970Z",
   "metrics": {
     "endpoints": 17,
     "links": 21,
@@ -50,7 +52,14 @@
       "examples": [
         "/"
       ],
-      "firstSeen": 1796728479950,
+      "exposure": {
+        "at": 1796741603086,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601718,
       "host": "localhost:5177",
       "key": "GET localhost:5177/",
       "kind": "page",
@@ -115,7 +124,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:39 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -132,12 +141,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728479950,
+      "lastSeen": 1796741601718,
       "lastUrl": "http://localhost:5177/",
       "method": "GET",
       "path": "/",
       "probe": {
-        "at": 1796728481628,
+        "at": 1796741603084,
         "how": "verified",
         "samples": {
           "lenWith": 480,
@@ -157,7 +166,7 @@
         "main_frame": 1
       },
       "session": {
-        "at": 1796728481628,
+        "at": 1796741603084,
         "how": "verified",
         "samples": {
           "lenWith": 480,
@@ -182,7 +191,8 @@
       "examples": [
         "/account"
       ],
-      "firstSeen": 1796728480174,
+      "exposure": null,
+      "firstSeen": 1796741601904,
       "host": "localhost:5177",
       "key": "GET localhost:5177/account",
       "kind": "page",
@@ -255,7 +265,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -272,12 +282,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480825,
+      "lastSeen": 1796741602484,
       "lastUrl": "http://localhost:5177/account",
       "method": "GET",
       "path": "/account",
       "probe": {
-        "at": 1796728482606,
+        "at": 1796741604057,
         "how": "verified",
         "samples": {
           "lenWith": 828,
@@ -298,7 +308,7 @@
         "main_frame": 4
       },
       "session": {
-        "at": 1796728482606,
+        "at": 1796741604057,
         "how": "verified",
         "samples": {
           "lenWith": 828,
@@ -323,11 +333,11 @@
       "examples": [
         "/account/settings"
       ],
-      "firstSeen": 1796728480340,
+      "firstSeen": 1796741601994,
       "host": "localhost:5177",
       "key": "GET localhost:5177/account/settings",
       "kind": "page",
-      "lastSeen": 1796728480340,
+      "lastSeen": 1796741601994,
       "lastUrl": "http://localhost:5177/account/settings",
       "method": "GET",
       "path": "/account/settings",
@@ -360,7 +370,14 @@
       "examples": [
         "/api/greeting"
       ],
-      "firstSeen": 1796728479966,
+      "exposure": {
+        "at": 1796741603355,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601729,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/greeting",
       "kind": "api",
@@ -425,7 +442,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:39 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -442,12 +459,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728479966,
+      "lastSeen": 1796741601729,
       "lastUrl": "http://localhost:5177/api/greeting",
       "method": "GET",
       "path": "/api/greeting",
       "probe": {
-        "at": 1796728481909,
+        "at": 1796741603354,
         "how": "verified",
         "samples": {
           "lenWith": 29,
@@ -467,7 +484,7 @@
         "xmlhttprequest": 1
       },
       "session": {
-        "at": 1796728481909,
+        "at": 1796741603354,
         "how": "verified",
         "samples": {
           "lenWith": 29,
@@ -492,7 +509,8 @@
       "examples": [
         "/api/me"
       ],
-      "firstSeen": 1796728480315,
+      "exposure": null,
+      "firstSeen": 1796741601975,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/me",
       "kind": "api",
@@ -561,7 +579,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -578,12 +596,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480837,
+      "lastSeen": 1796741602495,
       "lastUrl": "http://localhost:5177/api/me",
       "method": "GET",
       "path": "/api/me",
       "probe": {
-        "at": 1796728483001,
+        "at": 1796741604459,
         "how": "verified",
         "samples": {
           "lenWith": 15,
@@ -603,7 +621,7 @@
         "xmlhttprequest": 3
       },
       "session": {
-        "at": 1796728483001,
+        "at": 1796741604459,
         "how": "verified",
         "samples": {
           "lenWith": 15,
@@ -628,7 +646,8 @@
       "examples": [
         "/api/orders"
       ],
-      "firstSeen": 1796728480316,
+      "exposure": null,
+      "firstSeen": 1796741601975,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/orders",
       "kind": "api",
@@ -697,7 +716,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -714,15 +733,15 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480837,
+      "lastSeen": 1796741602495,
       "lastUrl": "http://localhost:5177/api/orders",
       "method": "GET",
       "path": "/api/orders",
       "probe": {
-        "at": 1796728483144,
+        "at": 1796741604586,
         "how": "verified",
         "samples": {
-          "lenWith": 99,
+          "lenWith": 132,
           "lenWithout": 26,
           "withSession": 200,
           "withSessionAgain": 200,
@@ -739,10 +758,10 @@
         "xmlhttprequest": 3
       },
       "session": {
-        "at": 1796728483144,
+        "at": 1796741604586,
         "how": "verified",
         "samples": {
-          "lenWith": 99,
+          "lenWith": 132,
           "lenWithout": 26,
           "withSession": 200,
           "withSessionAgain": 200,
@@ -764,7 +783,17 @@
       "examples": [
         "/api/orders/7001"
       ],
-      "firstSeen": 1796728480400,
+      "exposure": {
+        "at": 1796741605274,
+        "categories": [
+          "card number",
+          "email address"
+        ],
+        "reason": "Contains a full card number and the customer email.",
+        "source": "decisions-api",
+        "valuable": true
+      },
+      "firstSeen": 1796741602051,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/orders/:id",
       "kind": "api",
@@ -833,7 +862,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -850,16 +879,16 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480400,
+      "lastSeen": 1796741602051,
       "lastUrl": "http://localhost:5177/api/orders/7001",
       "method": "GET",
       "path": "/api/orders/:id",
       "probe": {
-        "at": 1796728483825,
+        "at": 1796741605272,
         "how": "verified",
         "samples": {
-          "lenWith": 97,
-          "lenWithout": 97,
+          "lenWith": 130,
+          "lenWithout": 130,
           "withSession": 200,
           "withSessionAgain": 200,
           "without": 200
@@ -875,11 +904,11 @@
         "xmlhttprequest": 1
       },
       "session": {
-        "at": 1796728483825,
+        "at": 1796741605272,
         "how": "verified",
         "samples": {
-          "lenWith": 97,
-          "lenWithout": 97,
+          "lenWith": 130,
+          "lenWithout": 130,
           "withSession": 200,
           "withSessionAgain": 200,
           "without": 200
@@ -900,7 +929,14 @@
       "examples": [
         "/api/products"
       ],
-      "firstSeen": 1796728479965,
+      "exposure": {
+        "at": 1796741603214,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601729,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/products",
       "kind": "api",
@@ -965,7 +1001,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -982,12 +1018,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480120,
+      "lastSeen": 1796741601856,
       "lastUrl": "http://localhost:5177/api/products",
       "method": "GET",
       "path": "/api/products",
       "probe": {
-        "at": 1796728481771,
+        "at": 1796741603212,
         "how": "verified",
         "samples": {
           "lenWith": 40,
@@ -1007,7 +1043,7 @@
         "xmlhttprequest": 3
       },
       "session": {
-        "at": 1796728481771,
+        "at": 1796741603212,
         "how": "verified",
         "samples": {
           "lenWith": 40,
@@ -1033,7 +1069,14 @@
         "/api/products/101",
         "/api/products/202"
       ],
-      "firstSeen": 1796728480081,
+      "exposure": {
+        "at": 1796741603776,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601822,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/products/:id",
       "kind": "api",
@@ -1098,7 +1141,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -1115,12 +1158,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480152,
+      "lastSeen": 1796741601890,
       "lastUrl": "http://localhost:5177/api/products/202",
       "method": "GET",
       "path": "/api/products/:id",
       "probe": {
-        "at": 1796728482325,
+        "at": 1796741603775,
         "how": "verified",
         "samples": {
           "lenWith": 33,
@@ -1140,7 +1183,7 @@
         "xmlhttprequest": 2
       },
       "session": {
-        "at": 1796728482325,
+        "at": 1796741603775,
         "how": "verified",
         "samples": {
           "lenWith": 33,
@@ -1166,7 +1209,14 @@
         "/api/reviews?product=101&page=1",
         "/api/reviews?product=202&page=1"
       ],
-      "firstSeen": 1796728480083,
+      "exposure": {
+        "at": 1796741603915,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601823,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/reviews",
       "kind": "api",
@@ -1231,7 +1281,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -1248,12 +1298,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480153,
+      "lastSeen": 1796741601891,
       "lastUrl": "http://localhost:5177/api/reviews?product=202&page=1",
       "method": "GET",
       "path": "/api/reviews",
       "probe": {
-        "at": 1796728482467,
+        "at": 1796741603914,
         "how": "verified",
         "samples": {
           "lenWith": 2,
@@ -1276,7 +1326,7 @@
         "xmlhttprequest": 2
       },
       "session": {
-        "at": 1796728482467,
+        "at": 1796741603914,
         "how": "verified",
         "samples": {
           "lenWith": 2,
@@ -1301,7 +1351,8 @@
       "examples": [
         "/api/token"
       ],
-      "firstSeen": 1796728480316,
+      "exposure": null,
+      "firstSeen": 1796741601975,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/token",
       "kind": "api",
@@ -1370,7 +1421,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -1387,12 +1438,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480837,
+      "lastSeen": 1796741602495,
       "lastUrl": "http://localhost:5177/api/token",
       "method": "GET",
       "path": "/api/token",
       "probe": {
-        "at": 1796728483283,
+        "at": 1796741604730,
         "how": "verified",
         "samples": {
           "lenWith": 36,
@@ -1412,7 +1463,7 @@
         "xmlhttprequest": 3
       },
       "session": {
-        "at": 1796728483283,
+        "at": 1796741604730,
         "how": "verified",
         "samples": {
           "lenWith": 36,
@@ -1437,7 +1488,8 @@
       "examples": [
         "/api/v2/wallet"
       ],
-      "firstSeen": 1796728480319,
+      "exposure": null,
+      "firstSeen": 1796741601976,
       "host": "localhost:5177",
       "key": "GET localhost:5177/api/v2/wallet",
       "kind": "api",
@@ -1510,7 +1562,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -1527,12 +1579,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480840,
+      "lastSeen": 1796741602496,
       "lastUrl": "http://localhost:5177/api/v2/wallet",
       "method": "GET",
       "path": "/api/v2/wallet",
       "probe": {
-        "at": 1796728483421,
+        "at": 1796741604871,
         "how": "verified",
         "samples": {
           "lenWith": 22,
@@ -1552,7 +1604,7 @@
         "xmlhttprequest": 3
       },
       "session": {
-        "at": 1796728483421,
+        "at": 1796741604871,
         "how": "verified",
         "samples": {
           "lenWith": 22,
@@ -1577,7 +1629,7 @@
       "examples": [
         "/favicon.ico"
       ],
-      "firstSeen": 1796728479982,
+      "firstSeen": 1796741601743,
       "host": "localhost:5177",
       "key": "GET localhost:5177/favicon.ico",
       "kind": "static",
@@ -1634,7 +1686,7 @@
         "headers": [
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:39 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -1651,7 +1703,7 @@
         ],
         "status": 404
       },
-      "lastSeen": 1796728479982,
+      "lastSeen": 1796741601743,
       "lastUrl": "http://localhost:5177/favicon.ico",
       "method": "GET",
       "path": "/favicon.ico",
@@ -1681,7 +1733,14 @@
       "examples": [
         "/login?next=/account"
       ],
-      "firstSeen": 1796728480177,
+      "exposure": {
+        "at": 1796741604197,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601908,
       "host": "localhost:5177",
       "key": "GET localhost:5177/login",
       "kind": "page",
@@ -1750,7 +1809,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -1767,12 +1826,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480177,
+      "lastSeen": 1796741601908,
       "lastUrl": "http://localhost:5177/login?next=/account",
       "method": "GET",
       "path": "/login",
       "probe": {
-        "at": 1796728482737,
+        "at": 1796741604196,
         "how": "verified",
         "samples": {
           "lenWith": 484,
@@ -1794,7 +1853,7 @@
         "main_frame": 1
       },
       "session": {
-        "at": 1796728482737,
+        "at": 1796741604196,
         "how": "verified",
         "samples": {
           "lenWith": 484,
@@ -1819,7 +1878,8 @@
       "examples": [
         "/orders/7001"
       ],
-      "firstSeen": 1796728480387,
+      "exposure": null,
+      "firstSeen": 1796741602042,
       "host": "localhost:5177",
       "key": "GET localhost:5177/orders/:id",
       "kind": "page",
@@ -1892,7 +1952,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -1909,12 +1969,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480387,
+      "lastSeen": 1796741602042,
       "lastUrl": "http://localhost:5177/orders/7001",
       "method": "GET",
       "path": "/orders/:id",
       "probe": {
-        "at": 1796728483689,
+        "at": 1796741605134,
         "how": "verified",
         "samples": {
           "lenWith": 409,
@@ -1934,7 +1994,7 @@
         "main_frame": 1
       },
       "session": {
-        "at": 1796728483689,
+        "at": 1796741605134,
         "how": "verified",
         "samples": {
           "lenWith": 409,
@@ -1959,7 +2019,14 @@
       "examples": [
         "/products"
       ],
-      "firstSeen": 1796728480008,
+      "exposure": {
+        "at": 1796741603494,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601775,
       "host": "localhost:5177",
       "key": "GET localhost:5177/products",
       "kind": "page",
@@ -2028,7 +2095,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -2045,12 +2112,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480103,
+      "lastSeen": 1796741601842,
       "lastUrl": "http://localhost:5177/products",
       "method": "GET",
       "path": "/products",
       "probe": {
-        "at": 1796728482047,
+        "at": 1796741603493,
         "how": "verified",
         "samples": {
           "lenWith": 442,
@@ -2070,7 +2137,7 @@
         "main_frame": 2
       },
       "session": {
-        "at": 1796728482047,
+        "at": 1796741603493,
         "how": "verified",
         "samples": {
           "lenWith": 442,
@@ -2096,7 +2163,14 @@
         "/products/101",
         "/products/202"
       ],
-      "firstSeen": 1796728480058,
+      "exposure": {
+        "at": 1796741603637,
+        "categories": [],
+        "reason": "Public catalogue or greeting text.",
+        "source": "decisions-api",
+        "valuable": false
+      },
+      "firstSeen": 1796741601808,
       "host": "localhost:5177",
       "key": "GET localhost:5177/products/:id",
       "kind": "page",
@@ -2165,7 +2239,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -2182,12 +2256,12 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480138,
+      "lastSeen": 1796741601876,
       "lastUrl": "http://localhost:5177/products/202",
       "method": "GET",
       "path": "/products/:id",
       "probe": {
-        "at": 1796728482185,
+        "at": 1796741603636,
         "how": "verified",
         "samples": {
           "lenWith": 443,
@@ -2207,7 +2281,7 @@
         "main_frame": 2
       },
       "session": {
-        "at": 1796728482185,
+        "at": 1796741603636,
         "how": "verified",
         "samples": {
           "lenWith": 443,
@@ -2232,7 +2306,7 @@
       "examples": [
         "/static/app.js"
       ],
-      "firstSeen": 1796728479961,
+      "firstSeen": 1796741601727,
       "host": "localhost:5177",
       "key": "GET localhost:5177/static/app.js",
       "kind": "static",
@@ -2297,7 +2371,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -2314,7 +2388,7 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480834,
+      "lastSeen": 1796741602491,
       "lastUrl": "http://localhost:5177/static/app.js",
       "method": "GET",
       "path": "/static/app.js",
@@ -2344,7 +2418,7 @@
       "examples": [
         "/static/site.css"
       ],
-      "firstSeen": 1796728479961,
+      "firstSeen": 1796741601727,
       "host": "localhost:5177",
       "key": "GET localhost:5177/static/site.css",
       "kind": "static",
@@ -2409,7 +2483,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:22 GMT"
           },
           {
             "name": "Connection",
@@ -2426,7 +2500,7 @@
         ],
         "status": 200
       },
-      "lastSeen": 1796728480833,
+      "lastSeen": 1796741602491,
       "lastUrl": "http://localhost:5177/static/site.css",
       "method": "GET",
       "path": "/static/site.css",
@@ -2456,7 +2530,7 @@
       "examples": [
         "/login"
       ],
-      "firstSeen": 1796728480287,
+      "firstSeen": 1796741601954,
       "host": "localhost:5177",
       "key": "POST localhost:5177/login",
       "kind": "page",
@@ -2537,7 +2611,7 @@
           },
           {
             "name": "Date",
-            "value": "Tue, 08 Dec 2026 11:14:40 GMT"
+            "value": "Tue, 08 Dec 2026 14:53:21 GMT"
           },
           {
             "name": "Connection",
@@ -2554,7 +2628,7 @@
         ],
         "status": 302
       },
-      "lastSeen": 1796728480287,
+      "lastSeen": 1796741601954,
       "lastUrl": "http://localhost:5177/login",
       "method": "POST",
       "path": "/login",

@@ -1,7 +1,7 @@
-import { endpointKey, inScope, kindOf, carriesSession, templatePath, probeVerdict, normalizeDomain, CRED_HEADER, SECRET_HEADER } from './lib/model.js';
+import { endpointKey, inScope, kindOf, carriesSession, templatePath, probeVerdict, parseDomains, mergeConfig, localDecision, CRED_HEADER, SECRET_HEADER } from './lib/model.js';
 
 // State lives in memory and is flushed to chrome.storage.local (the worker can be stopped at any time).
-const S = { domain: '', recording: false, endpoints: {}, edges: {}, probing: null };
+const S = { domains: [], recording: false, endpoints: {}, edges: {}, probing: null, config: mergeConfig() };
 const tabs = {};      // tabId -> current page endpoint key (mirrored to storage.session)
 const chains = {};    // requestId -> previous hop key (redirect chains)
 const pending = {};   // requestId -> request headers
@@ -11,12 +11,32 @@ const pending = {};   // requestId -> request headers
 const CHUNK = 500, MAX_CHUNKS = 40;
 const L = { meta: { chunks: 0, total: 0, full: false }, cur: [] };
 
+// Effective settings: admin policy (chrome.storage.managed) over the options page (local 'config').
+// managed.get() can stall right after browser start until policy loads, so start from the last
+// policy we saw (cached) and apply the real answer when it arrives.
+let managedFetch;
+async function loadConfig() {
+  const { config, managedCache } = await chrome.storage.local.get(['config', 'managedCache']);
+  managedFetch ||= chrome.storage.managed.get(null).then(async (m) => {
+    await chrome.storage.local.set({ managedCache: m });
+    if (JSON.stringify(m) !== JSON.stringify(managedCache || {})) await loadConfig();
+    return m;
+  }).catch(() => ({}));
+  const managed = await Promise.race([managedFetch, new Promise((r) => setTimeout(() => r(managedCache || {}), 300))]);
+  S.config = mergeConfig(managed, config || {});
+  S.domains = S.config.domains;
+  if (S.config.autoRecord && S.domains.length) S.recording = true;
+  await chrome.storage.local.set({ effectiveConfig: S.config, domains: S.domains, recording: S.recording });
+}
+
 const ready = (async () => {
-  const st = await chrome.storage.local.get(['domain', 'recording', 'endpoints', 'edges', 'logMeta']);
-  Object.assign(S, { domain: st.domain || '', recording: !!st.recording, endpoints: st.endpoints || {}, edges: st.edges || {} });
+  const st = await chrome.storage.local.get(['recording', 'endpoints', 'edges', 'logMeta']);
+  Object.assign(S, { recording: !!st.recording, endpoints: st.endpoints || {}, edges: st.edges || {} });
+  await loadConfig();
   if (st.logMeta) { L.meta = st.logMeta; L.cur = (await chrome.storage.local.get(`log:${L.meta.chunks - 1}`))[`log:${L.meta.chunks - 1}`] || []; }
   Object.assign(tabs, (await chrome.storage.session.get('tabs')).tabs || {});
 })();
+ready.catch((e) => chrome.storage.local.set({ startupError: String(e?.stack || e) })); // visible in the map if startup breaks
 
 function logRequest(entry) {
   if (L.meta.full) return;
@@ -48,7 +68,7 @@ function save() {
 
 const ownOrigin = `chrome-extension://${chrome.runtime.id}`;
 function wanted(d) {
-  if (!S.recording || !inScope(d.url, S.domain)) return false;
+  if (!S.recording || !inScope(d.url, S.domains)) return false;
   if (d.initiator === ownOrigin || (d.tabId < 0 && !d.initiator)) return false; // our own Verify probes
   return d.url.startsWith('http');
 }
@@ -112,7 +132,7 @@ chrome.webRequest.onBeforeRedirect.addListener(async (d) => {
   await ready;
   if (!wanted(d)) return;
   chains[d.requestId] = record(d, d.statusCode, d.responseHeaders);
-  if (!inScope(d.redirectUrl, S.domain)) delete chains[d.requestId];
+  if (!inScope(d.redirectUrl, S.domains)) delete chains[d.requestId];
 }, filter, ['responseHeaders', 'extraHeaders']);
 
 // Subresources of a new page can start before the page finishes loading,
@@ -141,7 +161,7 @@ chrome.webRequest.onErrorOccurred.addListener(async (d) => {
 // Hash routers (#/search) keep the route in the fragment, so it becomes part of the path.
 async function spaRoute(d) {
   await ready;
-  if (d.frameId !== 0 || !S.recording || !inScope(d.url, S.domain)) return;
+  if (d.frameId !== 0 || !S.recording || !inScope(d.url, S.domains)) return;
   const u = new URL(d.url);
   if (u.hash.startsWith('#/')) { u.pathname = (u.pathname.replace(/\/$/, '') + '/' + u.hash.slice(1).split('?')[0]).replace(/\/+/g, '/'); u.hash = ''; }  d = { ...d, url: u.href };
   const key = endpointKey('GET', d.url);
@@ -167,7 +187,10 @@ async function hit(url, withSession, headers) {
     if (r.type === 'opaqueredirect') return { status: 'redirect', hash: '', len: 0 };
     const buf = await r.arrayBuffer();
     const h = await crypto.subtle.digest('SHA-256', buf);
-    return { status: r.status, len: buf.byteLength, hash: [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('') };
+    const out = { status: r.status, len: buf.byteLength, contentType: r.headers.get('content-type') || '', hash: [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('') };
+    // The body only lives in memory long enough to be checked for valuable data; it is never stored.
+    Object.defineProperty(out, 'body', { value: new TextDecoder().decode(buf.slice(0, BODY_LIMIT)), enumerable: false });
+    return out;
   } catch (e) {
     return { status: 'error', hash: '', len: 0, error: String(e) };
   }
@@ -198,6 +221,36 @@ async function verify(ep) {
   const b = await hit(url, false, withoutS);
   const observedOk = Object.keys(ep.statuses).some((s) => s >= 200 && s < 300);
   ep.probe = { ...probeVerdict(a1, a2, b, observedOk), at: Date.now(), samples: { withSession: a1.status, withSessionAgain: a2.status, without: b.status, lenWith: a1.len, lenWithout: b.len } };
+  // Not protected? Ask whether what it returns to anyone is worth protecting.
+  ep.exposure = ['open', 'varies'].includes(ep.probe.verdict) && b.status >= 200 && b.status < 300 ? await decide(ep, b) : null;
+}
+
+// ---- Decide whether an unprotected response carries valuable data ----
+// With a decisions API configured, it gets the (truncated) body and answers { valuable, reason, categories }.
+// Without one, the local detector answers. Either way only the verdict is kept.
+const BODY_LIMIT = 16384;
+
+async function decide(ep, res) {
+  const local = localDecision(res.body);
+  const cfg = S.config;
+  if (!cfg.decisionsUrl) return { ...local, at: Date.now() };
+  try {
+    const headers = { 'content-type': 'application/json' };
+    if (cfg.decisionsHeaderName) headers[cfg.decisionsHeaderName] = cfg.decisionsHeaderValue;
+    const r = await fetch(cfg.decisionsUrl, {
+      method: 'POST', headers, credentials: 'omit',
+      body: JSON.stringify({
+        endpoint: `${ep.method} ${ep.host}${ep.path}`, url: ep.lastUrl, method: ep.method, status: res.status,
+        contentType: res.contentType, body: res.body, truncated: res.len > BODY_LIMIT, localFindings: local.categories,
+      }),
+    });
+    if (!r.ok) throw new Error(`answered ${r.status}`);
+    const j = await r.json();
+    if (typeof j.valuable !== 'boolean') throw new Error('reply had no "valuable" true/false');
+    return { valuable: j.valuable, reason: String(j.reason || '').slice(0, 300), categories: (j.categories || []).map(String).slice(0, 10), source: 'decisions-api', at: Date.now() };
+  } catch (e) {
+    return { ...local, reason: `Decisions API failed (${e.message}); local check: ${local.reason}`, at: Date.now() };
+  }
 }
 
 async function verifyAll(keys) {
@@ -218,22 +271,34 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   (async () => {
     await ready;
     if (msg.type === 'start') {
-      const domain = normalizeDomain(msg.domain);
-      if (!domain) return reply({ error: 'Enter a domain like app.example.com' });
-      if (domain !== S.domain) await clearAll();
-      Object.assign(S, { domain, recording: true });
-      // seed the current page of every open tab on that domain so the first click has a source
-      for (const t of await chrome.tabs.query({})) if (t.url && inScope(t.url, domain)) tabs[t.id] = endpointKey('GET', t.url);
-      await chrome.storage.local.set({ domain, recording: true, endpoints: S.endpoints, edges: S.edges });
+      // Domains typed in the popup are saved as settings, unless an admin has locked the list.
+      if (msg.domains !== undefined && !S.config.locked.includes('domains')) {
+        const domains = parseDomains(msg.domains);
+        if (!domains.length) return reply({ error: 'Enter a domain like app.example.com' });
+        const { config } = await chrome.storage.local.get('config');
+        await chrome.storage.local.set({ config: { ...(config || {}), domains } });
+        await loadConfig();
+      }
+      if (!S.domains.length) return reply({ error: 'Enter a domain like app.example.com' });
+      S.recording = true;
+      // seed the current page of every open tab on those domains so the first click has a source
+      for (const t of await chrome.tabs.query({})) if (t.url && inScope(t.url, S.domains)) tabs[t.id] = endpointKey('GET', t.url);
+      await chrome.storage.local.set({ recording: true });
     } else if (msg.type === 'stop') {
+      if (S.config.locked.includes('autoRecord') && S.config.autoRecord) return reply({ error: 'Recording is kept on by your administrator.' });
       S.recording = false;
       await chrome.storage.local.set({ recording: false });
+    } else if (msg.type === 'reloadConfig') {
+      await loadConfig();
     } else if (msg.type === 'clear') {
       await clearAll();
     } else if (msg.type === 'verify') {
       if (!S.probing) verifyAll(msg.keys);
     }
-    reply({ ok: true, domain: S.domain, recording: S.recording });
+    reply({ ok: true, domains: S.domains, recording: S.recording });
   })();
   return true;
 });
+
+// An admin changing the policy takes effect without a restart.
+chrome.storage.onChanged.addListener((changes, area) => { if (area === 'managed') { managedFetch = null; ready.then(loadConfig); } });

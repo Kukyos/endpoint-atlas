@@ -6,14 +6,18 @@ const COLORS = { enforced: '#2e6b57', open: '#b4322a', varies: '#b7791f', unknow
 const VERDICT_NAME = { enforced: 'Needs a session', open: 'Open without a session', varies: 'Answers, but differently without a session', unknown: 'Not known yet' };
 const FILTER_NAME = { enforced: 'Needs a session', open: 'Open', varies: 'Varies by session', unknown: 'Not known yet' };
 
+const domainsLabel = () => (data.domains || []).join(', ');
+const isMainHost = (host) => (data.domains || []).includes(host.split(':')[0]);
+const exposed = (ep) => !!ep.exposure?.valuable && ['open', 'varies'].includes(verdictOf(ep).verdict);
+
 const ui = { kinds: new Set(['page', 'api']), verdicts: new Set(['enforced', 'open', 'varies', 'unknown']), search: '', selected: null, view: 'graph', sort: { col: 'verdict', dir: 1 }, showSecrets: false };
-let data = { domain: '', recording: false, endpoints: {}, edges: {}, probing: null };
+let data = { domains: [], recording: false, endpoints: {}, edges: {}, probing: null };
 let cy;
 
 // ---------- data ----------
 
 async function load() {
-  data = { ...data, ...(await chrome.storage.local.get(['domain', 'recording', 'endpoints', 'edges', 'probing', 'logMeta'])) };
+  data = { ...data, ...(await chrome.storage.local.get(['domains', 'effectiveConfig', 'recording', 'endpoints', 'edges', 'probing', 'logMeta'])) };
   data.endpoints ||= {}; data.edges ||= {};
 }
 
@@ -28,7 +32,7 @@ const allEdges = () => Object.values(data.edges);
 
 function shortLabel(ep) {
   const p = ep.path.length > 34 ? '…' + ep.path.slice(-33) : ep.path;
-  const host = ep.host.split('.').length > 2 && ep.host !== data.domain ? ep.host.split('.')[0] + ' ' : '';
+  const host = isMainHost(ep.host) ? '' : ep.host.split('.')[0] + ' ';
   return (ep.method !== 'GET' ? ep.method + ' ' : '') + host + p;
 }
 
@@ -45,6 +49,7 @@ function initGraph() {
       { selector: 'node[kind = "api"]', style: { shape: 'round-rectangle' } },
       { selector: 'node[kind = "static"]', style: { shape: 'ellipse', opacity: 0.7 } },
       { selector: 'node[verdict = "open"]', style: { color: '#b4322a', 'font-weight': 500 } },
+      { selector: 'node[valuable = 1]', style: { 'outline-width': 4, 'outline-color': '#b4322a', 'outline-offset': 3, 'outline-opacity': 0.9, color: '#b4322a', 'font-weight': 600 } },
       { selector: 'edge', style: {
         width: 'data(w)', 'line-color': '#a3aaa2', 'target-arrow-color': '#a3aaa2', 'target-arrow-shape': 'triangle',
         'arrow-scale': 0.8, 'curve-style': 'bezier', opacity: 0.85,
@@ -70,7 +75,7 @@ function syncGraph() {
     cy.nodes().forEach((n) => { if (!want.has(n.id())) n.remove(); });
     for (const ep of eps) {
       const d = m.deg[ep.key];
-      const nd = { id: ep.key, label: shortLabel(ep), verdict: verdictOf(ep).verdict, kind: ep.kind,
+      const nd = { id: ep.key, label: shortLabel(ep), verdict: verdictOf(ep).verdict, kind: ep.kind, valuable: exposed(ep) ? 1 : 0,
         size: ep.kind === 'static' ? 10 : 16 + 30 * Math.sqrt((d.in + d.out) / maxDeg) };
       const n = cy.getElementById(ep.key);
       if (n.length) n.data(nd); else { cy.add({ group: 'nodes', data: nd }); added++; }
@@ -109,6 +114,7 @@ function highlight() {
 
 const COLS = [
   ['verdict', 'Session', (ep) => verdictOf(ep).verdict],
+  ['data', 'Data', (ep) => (exposed(ep) ? 0 : ep.exposure ? 1 : 2)],
   ['method', 'Method', (ep) => ep.method],
   ['path', 'Endpoint', (ep) => ep.host + ep.path],
   ['kind', 'Kind', (ep) => ep.kind],
@@ -128,7 +134,7 @@ function renderTable() {
   $('table').innerHTML = `<table><thead><tr>${COLS.map(([k, label]) =>
     `<th data-col="${k}" aria-sort="${ui.sort.col === k ? (ui.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}">${label}</th>`).join('')}</tr></thead><tbody>${
     eps.map((ep) => { const v = verdictOf(ep).verdict; return `<tr data-key="${esc(ep.key)}" class="${ep.key === ui.selected ? 'sel' : ''}">
-      <td><span class="dot v-${v}"></span> ${FILTER_NAME[v]}</td><td class="mono">${esc(ep.method)}</td>
+      <td><span class="dot v-${v}"></span> ${FILTER_NAME[v]}</td><td>${exposed(ep) ? '<b class="leak">Valuable</b>' : ep.exposure ? 'Nothing valuable' : ''}</td><td class="mono">${esc(ep.method)}</td>
       <td class="mono path">${esc(where(ep))}</td><td>${ep.kind}</td><td>${ep.count}</td>
       <td class="mono">${esc(Object.keys(ep.statuses).join(' '))}</td><td>${m.deg[ep.key].in}</td><td>${m.deg[ep.key].out}</td></tr>`; }).join('')}</tbody></table>`;
 }
@@ -148,7 +154,7 @@ function counts() {
 }
 
 // show the host only when it is not the domain being recorded
-const where = (ep) => (ep.host.split(':')[0] === data.domain ? '' : ep.host) + ep.path;
+const where = (ep) => (isMainHost(ep.host) ? '' : ep.host) + ep.path;
 const epButton = (ep, extra = '') => `<button data-key="${esc(ep.key)}"><span class="dot v-${verdictOf(ep).verdict}"></span><span class="mono">${ep.method !== 'GET' ? `<b>${esc(ep.method)}</b> ` : ''}${esc(where(ep))}</span>${extra}</button>`;
 
 function renderOverview() {
@@ -159,13 +165,15 @@ function renderOverview() {
   const openEps = Object.values(data.endpoints).filter((ep) => ui.kinds.has(ep.kind) && verdictOf(ep).verdict === 'open')
     .sort((a, b) => (a.kind === 'api' ? -1 : 1) - (b.kind === 'api' ? -1 : 1));
   const openApi = openEps.filter((ep) => ep.kind === 'api').length;
+  const leaks = Object.values(data.endpoints).filter((ep) => ui.kinds.has(ep.kind) && exposed(ep));
   const unverified = Object.values(data.endpoints).filter((ep) => ep.kind !== 'static' && !ep.probe && ['GET', 'HEAD'].includes(ep.method)).length;
   const p = data.probing;
   $('panel').innerHTML = `
-    <p class="lede">${total} endpoint${total === 1 ? '' : 's'} on ${esc(data.domain || 'no domain yet')}.${c.open ? ` <span class="open">${c.open} answer${c.open === 1 ? 's' : ''} without a session${openApi ? `, ${openApi} of them API calls` : ''}.</span>` : ''}</p>
+    <p class="lede">${total} endpoint${total === 1 ? '' : 's'} on ${esc(domainsLabel() || 'no domain yet')}.${leaks.length ? ` <span class="open">${leaks.length} return${leaks.length === 1 ? 's' : ''} valuable data to anyone.</span>` : ''}${c.open ? ` <span class="open">${c.open} answer${c.open === 1 ? 's' : ''} without a session${openApi ? `, ${openApi} of them API calls` : ''}.</span>` : ''}</p>
     <p class="muted">${data.recording ? 'Recording. Keep using the site.' : 'Not recording.'} ${(data.logMeta?.total || 0).toLocaleString()} requests logged.${unverified ? ` ${unverified} not verified yet.` : ''}</p>
     ${data.logMeta?.full ? '<p>The request log is full (20,000 requests). The map keeps updating; export and clear to log more.</p>' : ''}
     ${p ? `<p>Verifying ${p.done} of ${p.total}…</p><div class="progress"><span style="width:${(100 * p.done) / Math.max(1, p.total)}%"></span></div>` : ''}
+    ${leaks.length ? `<h2>Valuable data without a session</h2><ul class="list leaks">${leaks.map((ep) => `<li>${epButton(ep, `<span class="deg">${esc((ep.exposure.categories || []).slice(0, 2).join(', '))}</span>`)}</li>`).join('')}</ul>` : ''}
     <h2>Session</h2>
     <div class="filters">${Object.keys(c).map((v) => `<button data-verdict="${v}" aria-pressed="${ui.verdicts.has(v)}"><span class="dot v-${v}"></span><span>${FILTER_NAME[v]}</span><span class="n">${c[v]}</span></button>`).join('')}</div>
     <h2>Density</h2>
@@ -194,6 +202,8 @@ function renderDetail(ep) {
     <p class="muted mono">${esc(ep.host)}</p>
     <div class="verdict ${v.verdict}"><strong>${VERDICT_NAME[v.verdict]}</strong><p>${esc(v.why)}</p>
       <p class="muted">${v.how === 'verified' ? `Verified by replaying the request${s ? `: with session ${s.withSession}, without ${s.without}` : ''}.` : 'Based on what the browser saw.'}${ep.probeSkipped ? ' ' + esc(ep.probeSkipped) : ''}</p></div>
+    ${ep.exposure ? `<div class="verdict ${ep.exposure.valuable ? 'open' : 'enforced'} data"><strong>${ep.exposure.valuable ? 'Returns valuable data to anyone' : 'Nothing valuable in what it returns'}</strong><p>${esc(ep.exposure.reason)}</p>
+      <p class="muted">Checked by ${ep.exposure.source === 'decisions-api' ? 'your decisions API' : 'the built-in check'}${ep.exposure.categories?.length ? `: ${esc(ep.exposure.categories.join(', '))}` : ''}. The response itself was not kept.</p></div>` : ''}
     ${['GET', 'HEAD'].includes(ep.method) && ep.kind !== 'static' ? '<p><button class="btn" id="verifyOne">Verify this endpoint</button></p>' : ''}
     <h2>Seen</h2>
     <dl class="facts">
@@ -234,7 +244,11 @@ function renderPanel() { ui.selected && data.endpoints[ui.selected] ? renderDeta
 // ---------- header controls ----------
 
 function renderBar() {
-  if (document.activeElement !== $('domain')) $('domain').value = data.domain || '';
+  const locked = data.effectiveConfig?.locked || [];
+  if (document.activeElement !== $('domain')) $('domain').value = domainsLabel();
+  $('domain').disabled = locked.includes('domains');
+  $('domain').title = locked.includes('domains') ? 'Set by your administrator' : '';
+  $('rec').disabled = data.recording && locked.includes('autoRecord') && data.effectiveConfig.autoRecord;
   $('rec').textContent = data.recording ? 'Stop recording' : 'Start recording';
   $('rec').className = data.recording ? 'btn rec' : 'btn primary';
   $('verify').disabled = !!data.probing || !Object.keys(data.endpoints).length;
@@ -245,11 +259,12 @@ function renderBar() {
 
 $('domainForm').onsubmit = async (e) => {
   e.preventDefault();
-  const res = await chrome.runtime.sendMessage(data.recording ? { type: 'stop' } : { type: 'start', domain: $('domain').value });
+  const res = await chrome.runtime.sendMessage(data.recording ? { type: 'stop' } : { type: 'start', domains: $('domain').disabled ? undefined : $('domain').value });
   if (res.error) { $('domain').setCustomValidity(res.error); $('domain').reportValidity(); $('domain').setCustomValidity(''); }
 };
 $('verify').onclick = () => chrome.runtime.sendMessage({ type: 'verify' });
-$('clear').onclick = () => { if (confirm(`Clear everything recorded for ${data.domain}?`)) { ui.selected = null; chrome.runtime.sendMessage({ type: 'clear' }); } };
+$('settings').onclick = () => chrome.runtime.openOptionsPage();
+$('clear').onclick = () => { if (confirm(`Clear everything recorded for ${domainsLabel()}?`)) { ui.selected = null; chrome.runtime.sendMessage({ type: 'clear' }); } };
 $('relayout').onclick = () => { layout(true); cy.fit(undefined, 30); };
 $('search').oninput = (e) => { ui.search = e.target.value; render(); };
 document.querySelectorAll('[data-kind]').forEach((cb) => cb.onchange = () => { cb.checked ? ui.kinds.add(cb.dataset.kind) : ui.kinds.delete(cb.dataset.kind); render(); });
@@ -272,7 +287,7 @@ $('exportMenu').addEventListener('click', async (e) => {
   if (!x) return;
   const redact = $('redact').checked;
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  const name = `endpoint-atlas_${data.domain}_${stamp}`;
+  const name = `endpoint-atlas_${(data.domains || [])[0] || 'map'}${data.domains?.length > 1 ? `+${data.domains.length - 1}` : ''}_${stamp}`;
   if (x === 'png') return download(cy.png({ full: true, scale: 2, bg: '#f8f9f6' }), name + '.png');
   if (x === 'har') {
     const n = data.logMeta?.chunks || 0;
@@ -285,7 +300,7 @@ $('exportMenu').addEventListener('click', async (e) => {
   if (x === 'json') {
     const clean = (h) => (redact ? redactHeaders(h) : h);
     const out = {
-      domain: data.domain, exportedAt: new Date().toISOString(),
+      domains: data.domains, exportedAt: new Date().toISOString(),
       metrics: { endpoints: m.nodes, links: m.edges, density: m.density, avgDegree: m.avgDegree, mostConnected: m.hubs },
       endpoints: eps.map((ep) => ({ ...ep, session: verdictOf(ep), inDegree: m.deg[ep.key]?.in ?? 0, outDegree: m.deg[ep.key]?.out ?? 0,
         lastRequest: ep.lastRequest && { ...ep.lastRequest, headers: clean(ep.lastRequest.headers) },
@@ -295,8 +310,8 @@ $('exportMenu').addEventListener('click', async (e) => {
     return download('data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(out, null, 2)), name + '.json');
   }
   const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
-  const rows = [['session', 'how', 'method', 'host', 'path', 'kind', 'hits', 'statuses', 'in', 'out', 'why']]
-    .concat(eps.map((ep) => { const v = verdictOf(ep); return [v.verdict, v.how, ep.method, ep.host, ep.path, ep.kind, ep.count, Object.keys(ep.statuses).join(' '), m.deg[ep.key]?.in ?? 0, m.deg[ep.key]?.out ?? 0, v.why]; }));
+  const rows = [['session', 'how', 'valuable_data', 'data_categories', 'method', 'host', 'path', 'kind', 'hits', 'statuses', 'in', 'out', 'why', 'data_reason']]
+    .concat(eps.map((ep) => { const v = verdictOf(ep); return [v.verdict, v.how, ep.exposure ? String(ep.exposure.valuable) : '', (ep.exposure?.categories || []).join('; '), ep.method, ep.host, ep.path, ep.kind, ep.count, Object.keys(ep.statuses).join(' '), m.deg[ep.key]?.in ?? 0, m.deg[ep.key]?.out ?? 0, v.why, ep.exposure?.reason || '']; }));
   download('data:text/csv;charset=utf-8,' + encodeURIComponent(rows.map((r) => r.map(q).join(',')).join('\n')), name + '.csv');
 });
 function download(href, filename) { const a = document.createElement('a'); a.href = href; a.download = filename; a.click(); }

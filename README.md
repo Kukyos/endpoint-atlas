@@ -28,6 +28,45 @@ POST, PUT, PATCH and DELETE are never replayed, because that could change data. 
 
 ![An open endpoint, with the evidence for the verdict](docs/map-open-endpoint.png)
 
+## Flags open endpoints that leak valuable data
+
+When Verify finds an endpoint that answers without a session, the extension checks whether that response carries something worth protecting: card numbers (Luhn-checked), Aadhaar, PAN, IFSC, emails, phone numbers, JWTs and API keys, or fields like `password`, `otp`, `cvv`. Those endpoints get a red ring on the graph and a list of their own at the top of the panel.
+
+- **With a decisions API** (set in Settings or by an admin), it POSTs the first 16 KB of the response and uses the answer:
+
+  ```
+  → { "endpoint": "GET api.example.com/v1/orders/:id", "url": "...", "method": "GET", "status": 200,
+      "contentType": "application/json", "body": "...", "truncated": false, "localFindings": ["card number"] }
+  ← { "valuable": true, "reason": "Contains a full card number", "categories": ["card number"] }
+  ```
+
+  If the call fails, the built-in check takes over and the failure is shown on the endpoint.
+- **Without one**, the built-in check decides.
+- Either way only the yes/no, the reason and the categories are kept. The response body is never stored. The e2e test plants a full test card number in an open endpoint and checks it appears nowhere in extension storage, the JSON export or the HAR.
+
+![The planted leak, flagged](docs/map-open-endpoint.png)
+
+## For admins: lock the domain list
+
+Everything in Settings can be pushed through Chrome policy instead (see `ext/managed_schema.json`). Values set this way override local settings and appear locked in the popup and on the Settings page. Users can't record anything outside the list, and with `autoRecord` they can't stop recording.
+
+```json
+{
+  "allowedDomains": ["app.example.com", "api.example.com"],
+  "autoRecord": true,
+  "decisionsApiUrl": "https://decisions.internal.example.com/v1/decide",
+  "decisionsApiHeaderName": "Authorization",
+  "decisionsApiHeaderValue": "Bearer <token>"
+}
+```
+
+Deploy it with Chrome's `3rdparty` extension policy:
+- Google Admin console: Devices → Chrome → Apps & extensions → this extension → Policy for extensions.
+- Windows registry: `Software\Policies\Google\Chrome\3rdparty\extensions\<extension id>\policy`.
+- macOS: a configuration profile for `com.google.Chrome.extensions.<extension id>`.
+
+The merge (policy beats local, policy fields locked) is unit-tested. The policy delivery itself was not exercised here, because that means writing browser policy on a real machine.
+
 ## Install
 
 1. Download or clone this repo.
@@ -45,8 +84,8 @@ Cookie and token values are redacted by default. The request log keeps up to 20,
 
 ## Tested
 
-- `npm test` runs unit tests for path templating, verdicts, density and redaction.
-- `npm run e2e` loads the extension into Chromium and drives a local shop with a real login (`test/fixture-server.mjs`). That shop has a session cookie, a bearer-token API, a single-page route, redirects, a personalised endpoint, and one deliberate leak: `/api/orders/:id` returns order details to anyone. The test checks all 12 verdicts and 7 link types against the expected answers. It also checks that every request reaches the HAR with its headers, and that neither export leaks a cookie or token.
+- `npm test` runs unit tests for path templating, verdicts, density, redaction, the admin settings merge, and the built-in valuable-data check.
+- `npm run e2e` loads the extension into Chromium and drives a local shop with a real login (`test/fixture-server.mjs`). That shop has a session cookie, a bearer-token API, a single-page route, redirects, a personalised endpoint, and one deliberate leak: `/api/orders/:id` returns order details to anyone. The test configures a mock decisions API through the Settings page. It then checks all 12 session verdicts, all 7 link types and all 4 valuable-data verdicts against the expected answers, and checks that protected endpoints are never sent to the decisions API. It also checks that every request reaches the HAR with its headers, and that neither export leaks a cookie or token.
 - `node test/e2e.mjs real` records news.ycombinator.com, github.com and the OWASP Juice Shop demo, then saves a screenshot of each map in `docs/`. On the Juice Shop it flags `/rest/admin/application-configuration` as open without a session. On GitHub, logged out, it marks `/settings/profile` as needing a session because it redirects to login.
 
 ![The Juice Shop demo, recorded and verified](docs/real-demo_owasp-juice_shop.png)

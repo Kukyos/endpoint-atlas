@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "allowedDomains": {
+      "title": "Domains to record",
+      "description": "Only these domains (and their subdomains) are recorded. Users cannot change the list.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "autoRecord": {
+      "title": "Always record",
+      "description": "Record the allowed domains as soon as the browser starts. Users cannot stop it.",
+      "type": "boolean"
+    },
+    "decisionsApiUrl": {
+      "title": "Decisions API URL",
+      "description": "POST endpoint that decides whether an unprotected response carries valuable data.",
+      "type": "string"
+    },
+    "decisionsApiHeaderName": {
+      "title": "Decisions API auth header name",
+      "type": "string"
+    },
+    "decisionsApiHeaderValue": {
+      "title": "Decisions API auth header value",
+      "type": "string"
+    }
+  }
+}

@@ -106,3 +106,7 @@ tbody tr.sel { background: #e3e8e0; }
   .panel { border-left: 0; border-top: 1px solid var(--rule); }
   .graph { min-height: 420px; }
 }
+
+.verdict.data { margin-top: 10px; }
+.leaks .mono { color: var(--open); font-weight: 500; }
+b.leak { color: var(--open); }

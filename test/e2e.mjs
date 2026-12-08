@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
-import { start, USER, EXPECTED } from './fixture-server.mjs';
+import { start, USER, EXPECTED, EXPECTED_VALUABLE, DECISIONS, LEAKED_CARD } from './fixture-server.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.slice(1)), '..');
 const ext = path.join(root, 'ext');
@@ -30,7 +30,7 @@ export async function record(ctx, id, domain) {
   if ((await pop.textContent('#toggle')) === 'Stop') { await pop.click('#toggle'); await pop.waitForSelector('#toggle:text("Start")'); }
   await pop.fill('#domain', domain);
   await pop.click('#toggle');
-  await pop.waitForSelector('text=Recording');
+  await pop.waitForSelector('#toggle:text-is("Stop")'); // recording is really on
   return pop;
 }
 
@@ -50,6 +50,18 @@ const state = (sw) => sw.evaluate(() => chrome.storage.local.get(['endpoints', '
 async function fixture() {
   const server = await start(5177);
   const { ctx, sw, id } = await launch();
+  // settings page: whitelist + the (mock) decisions API, like an admin would set
+  const opt = await ctx.newPage();
+  await opt.goto(`chrome-extension://${id}/options.html`);
+  await opt.waitForSelector('#save:not([disabled])');
+  await opt.fill('#domains', 'localhost');
+  await opt.fill('#decisionsUrl', 'http://localhost:5177/decide');
+  await opt.fill('#decisionsHeaderName', 'X-Decisions-Key');
+  await opt.fill('#decisionsHeaderValue', DECISIONS.key);
+  await opt.click('#save'); await opt.waitForSelector('#saved:not([hidden])');
+  await opt.setViewportSize({ width: 760, height: 1000 });
+  await opt.screenshot({ path: path.join(shots, 'settings.png'), fullPage: true });
+  await opt.close();
   const pop = await record(ctx, id, 'localhost');
   await pop.screenshot({ path: path.join(shots, 'popup.png') });
 
@@ -95,7 +107,21 @@ async function fixture() {
   ];
   console.log('\nLink check:');
   for (const e of mustHave) { const okk = E.includes(e); if (!okk) fails++; console.log(`${okk ? 'PASS' : 'FAIL'}  ${e}`); }
-  const ownProbes = Object.values(endpoints).filter((ep) => ep.count > 50).length;
+  console.log('\nValuable data check (via the decisions API):');
+  for (const [k, want] of Object.entries(EXPECTED_VALUABLE)) {
+    const ep = Object.values(endpoints).find((e) => `${e.method} ${e.path}` === k);
+    const x = ep?.exposure;
+    const okk = x && x.valuable === want && x.source === 'decisions-api';
+    if (!okk) fails++;
+    console.log(`${okk ? 'PASS' : 'FAIL'}  ${k.padEnd(26)} want ${String(want).padEnd(5)} got ${x ? `${x.valuable} (${x.source}: ${x.reason})` : 'not checked'}`);
+  }
+  const protectedChecked = Object.values(endpoints).filter((e) => e.exposure && verdictOf(e).verdict === 'enforced').length;
+  console.log(`${DECISIONS.calls > 0 && DECISIONS.badAuth === 0 && !protectedChecked ? 'PASS' : 'FAIL'}  decisions API called ${DECISIONS.calls}x with the right key, protected endpoints sent: ${protectedChecked}`);
+  if (!(DECISIONS.calls > 0 && DECISIONS.badAuth === 0 && !protectedChecked)) fails++;
+  const stored = JSON.stringify(await sw.evaluate(() => chrome.storage.local.get(null)));
+  const inStorage = stored.includes(LEAKED_CARD);
+  console.log(`${inStorage ? 'FAIL' : 'PASS'}  leaked card number ${inStorage ? 'FOUND' : 'not found'} in extension storage (${(stored.length / 1024).toFixed(0)} KB checked)`);
+  if (inStorage) fails++;
   console.log(`\n${Object.keys(endpoints).length} endpoints, ${E.length} links. ${fails} failure(s).`);
   if (process.env.DUMP) console.log(E.join('\n'));
 
@@ -103,7 +129,7 @@ async function fixture() {
   await map.reload(); await map.waitForTimeout(1200);
   await map.click('#relayout'); await map.waitForTimeout(400);
   await map.screenshot({ path: path.join(shots, 'map-overview.png') });
-  await map.click(`.panel button[data-key="GET localhost:5177/api/orders/:id"]`);
+  await map.click(`.panel button[data-key="GET localhost:5177/api/orders/:id"] >> nth=0`);
   await map.waitForTimeout(500);
   await map.screenshot({ path: path.join(shots, 'map-open-endpoint.png') });
   await map.click('#back');
@@ -120,7 +146,7 @@ async function fixture() {
   await map.click('#exportBtn');
   const [dl] = await Promise.all([map.waitForEvent('download'), map.click('[data-x="json"]')]);
   const out = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
-  const leaked = JSON.stringify(out).match(/sid=[0-9a-f]{8}|Bearer [0-9a-f]{8}/);
+  const leaked = JSON.stringify(out).match(new RegExp(`sid=[0-9a-f]{8}|Bearer [0-9a-f]{8}|${LEAKED_CARD}`));
   console.log(`Export: ${out.endpoints.length} endpoints, density ${out.metrics.density.toFixed(3)}, secrets ${leaked ? 'LEAKED ' + leaked[0] : 'redacted'}`);
   if (leaked) fails++;
   fs.copyFileSync(await dl.path(), path.join(shots, 'sample-export.json'));
@@ -131,7 +157,7 @@ async function fixture() {
   const hits = Object.values(endpoints).reduce((a, ep) => a + ep.count, 0) - Object.values(endpoints).filter((ep) => ep.spa && !ep.types.main_frame).reduce((a, ep) => a + ep.count, 0);
   const wallet = har.log.entries.find((e) => e.request.url.endsWith('/api/v2/wallet'));
   const authz = wallet?.request.headers.find((h) => /^authorization$/i.test(h.name));
-  const harOk = har.log.entries.length >= hits && authz?.value === '<redacted>' && !JSON.stringify(har).match(/sid=[0-9a-f]{8}|Bearer [0-9a-f]{8}/);
+  const harOk = har.log.entries.length >= hits && authz?.value === '<redacted>' && !JSON.stringify(har).match(new RegExp(`sid=[0-9a-f]{8}|Bearer [0-9a-f]{8}|${LEAKED_CARD}`));
   console.log(`${harOk ? 'PASS' : 'FAIL'}  HAR: ${har.log.entries.length} requests logged (endpoint hits ${hits}), wallet Authorization ${authz?.value ?? 'missing'}`);
   if (!harOk) fails++;
 

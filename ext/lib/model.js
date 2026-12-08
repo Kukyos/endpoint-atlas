@@ -27,11 +27,32 @@ export function endpointKey(method, url) {
   return `${method} ${u.host}${templatePath(u.pathname)}`;
 }
 
-export function inScope(url, domain) {
-  if (!domain) return false;
+// domains: one domain or a list; subdomains are included
+export function inScope(url, domains) {
+  const list = Array.isArray(domains) ? domains : [domains];
   let host;
   try { host = new URL(url).hostname; } catch { return false; }
-  return host === domain || host.endsWith('.' + domain);
+  return list.some((d) => d && (host === d || host.endsWith('.' + d)));
+}
+
+// "a.com, https://b.com/x c.com" -> ['a.com', 'b.com', 'c.com']
+export function parseDomains(input) {
+  const raw = Array.isArray(input) ? input : String(input || '').split(/[\s,;]+/);
+  return [...new Set(raw.map(normalizeDomain).filter(Boolean))];
+}
+
+// Settings an admin pushes through Chrome policy (chrome.storage.managed) win over local ones and lock them.
+export const CONFIG_KEYS = { domains: 'allowedDomains', autoRecord: 'autoRecord', decisionsUrl: 'decisionsApiUrl', decisionsHeaderName: 'decisionsApiHeaderName', decisionsHeaderValue: 'decisionsApiHeaderValue' };
+export const DEFAULT_CONFIG = { domains: [], autoRecord: false, decisionsUrl: '', decisionsHeaderName: '', decisionsHeaderValue: '' };
+export function mergeConfig(managed = {}, local = {}) {
+  const cfg = { ...DEFAULT_CONFIG, ...local, locked: [] };
+  for (const [k, mk] of Object.entries(CONFIG_KEYS)) {
+    if (managed[mk] === undefined) continue;
+    cfg[k] = managed[mk];
+    cfg.locked.push(k);
+  }
+  cfg.domains = parseDomains(cfg.domains);
+  return cfg;
 }
 
 // user may paste "https://app.example.com/x" or "example.com"
@@ -128,4 +149,47 @@ export function graphMetrics(nodeKeys, edges) {
   const hubs = Object.entries(deg).map(([k, d]) => ({ key: k, ...d, total: d.in + d.out }))
     .sort((x, y) => y.total - x.total).slice(0, 5).filter((h) => h.total > 0);
   return { nodes: n, edges: e, density, avgDegree: n ? (2 * e) / n : 0, deg, hubs };
+}
+
+// ---------- does an unprotected response carry valuable data? ----------
+// Local detector, used when no decisions API is configured. Only counts are kept, never the matched values.
+
+function luhn(num) {
+  let sum = 0, alt = false;
+  for (let i = num.length - 1; i >= 0; i--) {
+    let n = +num[i];
+    if (alt) { n *= 2; if (n > 9) n -= 9; }
+    sum += n; alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+const DETECTORS = [
+  ['card number', /\b(?:\d[ -]?){13,19}\b/g, (m) => { const d = m.replace(/\D/g, ''); return d.length >= 13 && d.length <= 19 && luhn(d) && !/^(\d)\1+$/.test(d); }],
+  ['Aadhaar number', /\b[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}\b/g, (m, text, i) => /aadha?ar|uid/i.test(text.slice(Math.max(0, i - 60), i))],
+  ['PAN', /\b[A-Z]{3}[PCHABGJLFT][A-Z]\d{4}[A-Z]\b/g],
+  ['bank account / IFSC', /\b[A-Z]{4}0[A-Z0-9]{6}\b/g],
+  ['email address', /\b[\w.+-]+@[\w-]+\.[\w.-]{2,}\b/g],
+  ['phone number', /(?:\+91[ -]?|\b0?)[6-9]\d{9}\b/g],
+  ['token or key', /\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{5,}|\b(?:sk|pk|rk)_(?:live|test)_\w{10,}|\bAKIA[0-9A-Z]{16}\b/g],
+  ['secret field', /"(?:password|passwd|otp|cvv|cvc|pin|secret|api_?key|access_?token|refresh_?token|card_?number|account_?number|dob|date_?of_?birth)"\s*:\s*"[^"]+"/gi],
+];
+const STRONG = new Set(['card number', 'Aadhaar number', 'PAN', 'token or key', 'secret field', 'bank account / IFSC']);
+
+export function detectSensitive(text) {
+  const found = {};
+  for (const [name, re, check] of DETECTORS) {
+    for (const m of String(text).matchAll(re)) if (!check || check(m[0], text, m.index)) found[name] = (found[name] || 0) + 1;
+  }
+  return found;
+}
+
+export function localDecision(text) {
+  const f = detectSensitive(text);
+  const cats = Object.keys(f);
+  const valuable = cats.some((c) => STRONG.has(c)) || cats.length >= 2;
+  return {
+    valuable, categories: cats, source: 'local',
+    reason: cats.length ? `Found ${cats.map((c) => `${f[c]} ${c}${f[c] > 1 ? 's' : ''}`).join(', ')}.` : 'No personal, financial or credential data found.',
+  };
 }

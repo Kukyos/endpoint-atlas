@@ -21,15 +21,16 @@
 </head>
 <body>
   <h1>Endpoint Atlas</h1>
-  <label for="domain">Domain to record</label>
+  <label for="domain">Domains to record</label>
   <div class="row">
-    <input id="domain" class="field" placeholder="app.example.com" spellcheck="false" autocomplete="off">
+    <input id="domain" class="field" placeholder="app.example.com, api.example.com" spellcheck="false" autocomplete="off">
     <button id="toggle" class="btn primary">Start</button>
   </div>
   <p id="err" class="err" hidden></p>
+  <p id="managed" class="hint muted" hidden>Set by your administrator.</p>
   <div class="status" id="status">Not recording.</div>
   <button id="open" class="btn wide">Open map</button>
-  <p class="hint muted">Subdomains are included. Browse the site normally, log in and out, and every endpoint it touches is recorded.</p>
+  <p class="hint muted">Separate several with commas. Subdomains are included. Browse normally, log in and out, and every endpoint is recorded. <a href="#" id="settings">Settings</a></p>
 <script src="popup.js" type="module"></script>
 </body>
 </html>

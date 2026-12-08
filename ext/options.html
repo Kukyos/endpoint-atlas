@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endpoint Atlas settings</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { padding: 40px 20px 80px; }
+  main { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: 22px; letter-spacing: -.015em; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 34px 0 4px; }
+  p { margin: 4px 0 12px; color: var(--ink-2); max-width: 60ch; }
+  label { display: block; font-weight: 500; margin: 14px 0 6px; }
+  textarea.field, input.field { width: 100%; }
+  textarea.field { min-height: 96px; resize: vertical; line-height: 1.6; }
+  .check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .locked { font-size: 13px; color: var(--enforced); font-weight: 500; margin-left: 6px; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-top: 28px; }
+  #saved { color: var(--enforced); }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
+  pre { font-family: var(--mono); font-size: 12px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; white-space: pre-wrap; word-break: break-word; }
+  input:disabled, textarea:disabled { background: var(--paper); color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Endpoint Atlas settings</h1>
+  <p id="policyNote">Settings your administrator has set through Chrome policy are locked here.</p>
+
+  <h2>What to record</h2>
+  <label for="domains">Domains <span class="locked" data-lock="domains" hidden>Set by your administrator</span></label>
+  <textarea id="domains" class="field" spellcheck="false" placeholder="app.example.com&#10;api.example.com"></textarea>
+  <p>One per line. Subdomains are included. Nothing outside this list is ever recorded.</p>
+  <label class="check"><input type="checkbox" id="autoRecord"> Start recording when the browser opens <span class="locked" data-lock="autoRecord" hidden>Set by your administrator</span></label>
+
+  <h2>Valuable data check</h2>
+  <p>When Verify finds an endpoint that answers without a session, its response is checked for valuable data such as card numbers, ID numbers, contact details or credentials. Only the yes or no and the reason are kept, never the response itself.</p>
+  <label for="decisionsUrl">Decisions API URL <span class="locked" data-lock="decisionsUrl" hidden>Set by your administrator</span></label>
+  <input id="decisionsUrl" class="field" spellcheck="false" placeholder="Leave empty to use the built-in check">
+  <div class="row">
+    <div><label for="decisionsHeaderName">Auth header name <span class="locked" data-lock="decisionsHeaderName" hidden>Locked</span></label><input id="decisionsHeaderName" class="field" spellcheck="false" placeholder="Authorization"></div>
+    <div><label for="decisionsHeaderValue">Auth header value <span class="locked" data-lock="decisionsHeaderValue" hidden>Locked</span></label><input id="decisionsHeaderValue" class="field" type="password" spellcheck="false"></div>
+  </div>
+  <p>Endpoint Atlas sends a POST with this JSON body:</p>
+  <pre>{ "endpoint": "GET api.example.com/v1/orders/:id", "url": "...", "method": "GET",
+  "status": 200, "contentType": "application/json", "body": "first 16 KB of the response",
+  "truncated": false, "localFindings": ["card number"] }</pre>
+  <p>It expects this back:</p>
+  <pre>{ "valuable": true, "reason": "Contains a full card number", "categories": ["card number"] }</pre>
+  <p>If the call fails, the built-in check is used and the failure is shown on the endpoint.</p>
+
+  <div class="bar"><button id="save" class="btn primary" disabled>Save settings</button><span id="saved" hidden>Saved.</span></div>
+</main>
+<script src="options.js" type="module"></script>
+</body>
+</html>

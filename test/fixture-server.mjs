@@ -8,6 +8,12 @@ const sessions = new Map(); // sid -> user
 const tokens = new Map();   // bearer -> user
 
 // What each endpoint SHOULD be labelled. The e2e test compares against this.
+// Mock decisions API: the extension POSTs the response and gets a yes/no back.
+export const DECISIONS = { key: 'decide-test-key', calls: 0, badAuth: 0 };
+
+// Which unprotected endpoints SHOULD be marked as returning valuable data.
+export const EXPECTED_VALUABLE = { 'GET /api/orders/:id': true, 'GET /api/products': false, 'GET /api/products/:id': false, 'GET /api/greeting': false };
+
 export const EXPECTED = {
   'GET /': 'open',
   'GET /products': 'open',
@@ -36,13 +42,26 @@ const html = (res, s) => { res.writeHead(200, { 'content-type': 'text/html' }); 
 const redirect = (res, to, extra = {}) => { res.writeHead(302, { location: to, ...extra }); res.end(); };
 
 const PRODUCTS = { 101: 'Brass lamp', 202: 'Linen shirt' };
-const ORDERS = { 7001: { id: 7001, user: 'asha', item: 'Brass lamp', card: '•••• 4242', address: '12 Lake Road' } };
+// Test card number (Stripe's public test PAN) and a fake email: what a real leak would look like.
+export const LEAKED_CARD = '4242424242424242';
+const ORDERS = { 7001: { id: 7001, user: 'asha', item: 'Brass lamp', card_number: LEAKED_CARD, email: 'asha@example.com', address: '12 Lake Road' } };
 
 export function start(port = 5177) {
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x');
     const p = u.pathname, user = userOf(req);
     let m;
+    if (p === '/decide' && req.method === 'POST') {
+      let body = ''; req.on('data', (c) => (body += c));
+      return req.on('end', () => {
+        if (req.headers['x-decisions-key'] !== DECISIONS.key) { DECISIONS.badAuth++; return json(res, 401, { error: 'bad key' }); }
+        DECISIONS.calls++;
+        const r = JSON.parse(body);
+        const card = /\b\d{16}\b/.test(r.body);
+        json(res, 200, card ? { valuable: true, reason: 'Contains a full card number and the customer email.', categories: ['card number', 'email address'] }
+                              : { valuable: false, reason: 'Public catalogue or greeting text.', categories: [] });
+      });
+    }
     if (p === '/static/app.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end('window.app=1'); }
     if (p === '/static/site.css') { res.writeHead(200, { 'content-type': 'text/css' }); return res.end('body{font-family:sans-serif}'); }
     if (p === '/') return html(res, page('Home', '<p id="g"></p><a href="/products">Browse products</a>', "fetch('/api/products');fetch('/api/greeting').then(r=>r.json()).then(j=>g.textContent=j.text)"));
