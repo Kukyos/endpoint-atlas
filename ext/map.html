@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endpoint Atlas</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Endpoint Atlas</div>
+  <form id="domainForm" class="domain">
+    <label for="domain" class="sr">Domain</label>
+    <input id="domain" class="field" placeholder="app.example.com" spellcheck="false" autocomplete="off">
+    <button id="rec" class="btn primary" type="submit">Start recording</button>
+  </form>
+  <div class="actions">
+    <button id="verify" class="btn">Verify sessions</button>
+    <div class="menu">
+      <button id="exportBtn" class="btn" aria-haspopup="true" aria-expanded="false">Export</button>
+      <div id="exportMenu" class="menu-list" hidden>
+        <button data-x="json">Full map (JSON)</button>
+        <button data-x="csv">Endpoint list (CSV)</button>
+        <button data-x="png">Graph image (PNG)</button>
+        <label class="check"><input type="checkbox" id="redact" checked> Redact cookies and tokens</label>
+      </div>
+    </div>
+    <button id="clear" class="btn quiet">Clear</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="tools">
+      <div class="seg" role="tablist">
+        <button role="tab" id="tabGraph" aria-selected="true">Graph</button>
+        <button role="tab" id="tabTable" aria-selected="false">Table</button>
+      </div>
+      <fieldset class="kinds">
+        <legend class="sr">Show</legend>
+        <label><input type="checkbox" data-kind="page" checked> Pages</label>
+        <label><input type="checkbox" data-kind="api" checked> API calls</label>
+        <label><input type="checkbox" data-kind="static"> Static files</label>
+      </fieldset>
+      <input id="search" class="field search" placeholder="Filter by path" spellcheck="false">
+      <button id="relayout" class="btn quiet">Re-arrange</button>
+    </div>
+    <div id="graph" class="graph"></div>
+    <div id="table" class="table-wrap" hidden></div>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">Nothing recorded yet.</p>
+      <p>Enter the domain above, press Start recording, then use the site in another tab. Pages, API calls and redirects appear here as you go.</p>
+    </div>
+  </section>
+  <aside id="panel" class="panel" aria-live="polite"></aside>
+</main>
+<script src="vendor/cytoscape.min.js"></script>
+<script src="map.js" type="module"></script>
+</body>
+</html>

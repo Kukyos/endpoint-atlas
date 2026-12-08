@@ -1,0 +1,53 @@
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url(fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 500; src: url(fonts/schibsted-grotesk-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url(fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url(fonts/schibsted-grotesk-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); }
+
+:root {
+  --paper: #edefea;
+  --sheet: #f8f9f6;
+  --ink: #18232e;
+  --ink-2: #4b5662;
+  --rule: #cfd4cc;
+  --enforced: #2e6b57;
+  --open: #b4322a;
+  --varies: #b7791f;
+  --unknown: #8c929a;
+  --focus: #2b5fa8;
+  --ui: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mono: 'Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 14px/1.45 var(--ui); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.btn {
+  border: 1px solid var(--ink); background: var(--sheet); border-radius: 6px;
+  padding: 6px 12px; font-weight: 500; cursor: pointer;
+}
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--ink); color: var(--sheet); }
+.btn.primary:hover { background: #26333f; }
+.btn.rec { border-color: var(--open); color: var(--open); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.field {
+  border: 1px solid var(--rule); background: #fff; border-radius: 6px; padding: 6px 10px;
+  font-family: var(--mono); font-size: 13px;
+}
+
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: 1px; }
+.v-enforced { background: var(--enforced); }
+.v-open { background: var(--open); }
+.v-varies { background: var(--varies); }
+.v-unknown { background: var(--unknown); }
+
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.muted { color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

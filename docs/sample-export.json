@@ -1,0 +1,2785 @@
+{
+  "domain": "localhost",
+  "exportedAt": "2026-12-08T11:07:37.591Z",
+  "metrics": {
+    "endpoints": 17,
+    "links": 21,
+    "density": 0.07720588235294118,
+    "avgDegree": 2.4705882352941178,
+    "mostConnected": [
+      {
+        "key": "GET localhost:5177/account",
+        "in": 4,
+        "out": 7,
+        "total": 11
+      },
+      {
+        "key": "GET localhost:5177/products/:id",
+        "in": 1,
+        "out": 4,
+        "total": 5
+      },
+      {
+        "key": "GET localhost:5177/products",
+        "in": 2,
+        "out": 2,
+        "total": 4
+      },
+      {
+        "key": "GET localhost:5177/",
+        "in": 0,
+        "out": 3,
+        "total": 3
+      },
+      {
+        "key": "GET localhost:5177/orders/:id",
+        "in": 1,
+        "out": 2,
+        "total": 3
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 1,
+        "withSession": 0
+      },
+      "count": 1,
+      "examples": [
+        "/"
+      ],
+      "firstSeen": 1796728047361,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "none"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047361,
+      "lastUrl": "http://localhost:5177/",
+      "method": "GET",
+      "path": "/",
+      "probe": {
+        "at": 1796728049241,
+        "how": "verified",
+        "samples": {
+          "lenWith": 480,
+          "lenWithout": 480,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 1
+      },
+      "types": {
+        "main_frame": 1
+      },
+      "session": {
+        "at": 1796728049241,
+        "how": "verified",
+        "samples": {
+          "lenWith": 480,
+          "lenWithout": 480,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 0,
+      "outDegree": 3
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 3
+      },
+      "count": 4,
+      "examples": [
+        "/account"
+      ],
+      "firstSeen": 1796728047630,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/account",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/orders/7001"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/account"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048337,
+      "lastUrl": "http://localhost:5177/account",
+      "method": "GET",
+      "path": "/account",
+      "probe": {
+        "at": 1796728050209,
+        "how": "verified",
+        "samples": {
+          "lenWith": 828,
+          "lenWithout": 0,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": "redirect"
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered with a redirect (likely to login); with one it answered 200."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 3,
+        "302": 1
+      },
+      "types": {
+        "main_frame": 4
+      },
+      "session": {
+        "at": 1796728050209,
+        "how": "verified",
+        "samples": {
+          "lenWith": 828,
+          "lenWithout": 0,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": "redirect"
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered with a redirect (likely to login); with one it answered 200."
+      },
+      "inDegree": 4,
+      "outDegree": 7
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 0
+      },
+      "count": 1,
+      "examples": [
+        "/account/settings"
+      ],
+      "firstSeen": 1796728047836,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/account/settings",
+      "kind": "page",
+      "lastSeen": 1796728047836,
+      "lastUrl": "http://localhost:5177/account/settings",
+      "method": "GET",
+      "path": "/account/settings",
+      "probe": {
+        "how": "observed",
+        "verdict": "unknown",
+        "why": "App route: the page changed in the browser without asking the server. Its protection is whatever its API calls enforce."
+      },
+      "queryKeys": [],
+      "spa": true,
+      "statuses": {},
+      "types": {
+        "spa_route": 1
+      },
+      "session": {
+        "how": "observed",
+        "verdict": "unknown",
+        "why": "App route: the page changed in the browser without asking the server. Its protection is whatever its API calls enforce."
+      },
+      "inDegree": 1,
+      "outDegree": 1
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 1,
+        "withSession": 0
+      },
+      "count": 1,
+      "examples": [
+        "/api/greeting"
+      ],
+      "firstSeen": 1796728047382,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/greeting",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/api/greeting"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047382,
+      "lastUrl": "http://localhost:5177/api/greeting",
+      "method": "GET",
+      "path": "/api/greeting",
+      "probe": {
+        "at": 1796728049510,
+        "how": "verified",
+        "samples": {
+          "lenWith": 29,
+          "lenWithout": 23,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "varies",
+        "why": "Answers without a session, but returns different content than with one (stable across repeats)."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 1
+      },
+      "types": {
+        "xmlhttprequest": 1
+      },
+      "session": {
+        "at": 1796728049510,
+        "how": "verified",
+        "samples": {
+          "lenWith": 29,
+          "lenWithout": 23,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "varies",
+        "why": "Answers without a session, but returns different content than with one (stable across repeats)."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 3
+      },
+      "count": 3,
+      "examples": [
+        "/api/me"
+      ],
+      "firstSeen": 1796728047807,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/me",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/api/me"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048349,
+      "lastUrl": "http://localhost:5177/api/me",
+      "method": "GET",
+      "path": "/api/me",
+      "probe": {
+        "at": 1796728050620,
+        "how": "verified",
+        "samples": {
+          "lenWith": 15,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 3
+      },
+      "types": {
+        "xmlhttprequest": 3
+      },
+      "session": {
+        "at": 1796728050620,
+        "how": "verified",
+        "samples": {
+          "lenWith": 15,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 3
+      },
+      "count": 3,
+      "examples": [
+        "/api/orders"
+      ],
+      "firstSeen": 1796728047807,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/orders",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/api/orders"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048350,
+      "lastUrl": "http://localhost:5177/api/orders",
+      "method": "GET",
+      "path": "/api/orders",
+      "probe": {
+        "at": 1796728050900,
+        "how": "verified",
+        "samples": {
+          "lenWith": 99,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 3
+      },
+      "types": {
+        "xmlhttprequest": 3
+      },
+      "session": {
+        "at": 1796728050900,
+        "how": "verified",
+        "samples": {
+          "lenWith": 99,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 1
+      },
+      "count": 1,
+      "examples": [
+        "/api/orders/7001"
+      ],
+      "firstSeen": 1796728047908,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/orders/:id",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/orders/7001"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/api/orders/7001"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047908,
+      "lastUrl": "http://localhost:5177/api/orders/7001",
+      "method": "GET",
+      "path": "/api/orders/:id",
+      "probe": {
+        "at": 1796728051439,
+        "how": "verified",
+        "samples": {
+          "lenWith": 97,
+          "lenWithout": 97,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 1
+      },
+      "types": {
+        "xmlhttprequest": 1
+      },
+      "session": {
+        "at": 1796728051439,
+        "how": "verified",
+        "samples": {
+          "lenWith": 97,
+          "lenWithout": 97,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 3,
+        "withSession": 0
+      },
+      "count": 3,
+      "examples": [
+        "/api/products"
+      ],
+      "firstSeen": 1796728047382,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/products",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/products"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/api/products"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047551,
+      "lastUrl": "http://localhost:5177/api/products",
+      "method": "GET",
+      "path": "/api/products",
+      "probe": {
+        "at": 1796728049371,
+        "how": "verified",
+        "samples": {
+          "lenWith": 40,
+          "lenWithout": 40,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 3
+      },
+      "types": {
+        "xmlhttprequest": 3
+      },
+      "session": {
+        "at": 1796728049371,
+        "how": "verified",
+        "samples": {
+          "lenWith": 40,
+          "lenWithout": 40,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 2,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 2,
+        "withSession": 0
+      },
+      "count": 2,
+      "examples": [
+        "/api/products/101",
+        "/api/products/202"
+      ],
+      "firstSeen": 1796728047507,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/products/:id",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/products/202"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/api/products/202"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047597,
+      "lastUrl": "http://localhost:5177/api/products/202",
+      "method": "GET",
+      "path": "/api/products/:id",
+      "probe": {
+        "at": 1796728049931,
+        "how": "verified",
+        "samples": {
+          "lenWith": 33,
+          "lenWithout": 33,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 2
+      },
+      "types": {
+        "xmlhttprequest": 2
+      },
+      "session": {
+        "at": 1796728049931,
+        "how": "verified",
+        "samples": {
+          "lenWith": 33,
+          "lenWithout": 33,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 2,
+        "withSession": 0
+      },
+      "count": 2,
+      "examples": [
+        "/api/reviews?product=101&page=1",
+        "/api/reviews?product=202&page=1"
+      ],
+      "firstSeen": 1796728047507,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/reviews",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/products/202"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/api/reviews?product=202&page=1"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047598,
+      "lastUrl": "http://localhost:5177/api/reviews?product=202&page=1",
+      "method": "GET",
+      "path": "/api/reviews",
+      "probe": {
+        "at": 1796728050070,
+        "how": "verified",
+        "samples": {
+          "lenWith": 2,
+          "lenWithout": 2,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [
+        "product",
+        "page"
+      ],
+      "statuses": {
+        "200": 2
+      },
+      "types": {
+        "xmlhttprequest": 2
+      },
+      "session": {
+        "at": 1796728050070,
+        "how": "verified",
+        "samples": {
+          "lenWith": 2,
+          "lenWithout": 2,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 3
+      },
+      "count": 3,
+      "examples": [
+        "/api/token"
+      ],
+      "firstSeen": 1796728047807,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/token",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/api/token"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048350,
+      "lastUrl": "http://localhost:5177/api/token",
+      "method": "GET",
+      "path": "/api/token",
+      "probe": {
+        "at": 1796728050757,
+        "how": "verified",
+        "samples": {
+          "lenWith": 36,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 3
+      },
+      "types": {
+        "xmlhttprequest": 3
+      },
+      "session": {
+        "at": 1796728050757,
+        "how": "verified",
+        "samples": {
+          "lenWith": 36,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 3
+      },
+      "count": 3,
+      "examples": [
+        "/api/v2/wallet"
+      ],
+      "firstSeen": 1796728047809,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/api/v2/wallet",
+      "kind": "api",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Authorization",
+            "value": "<redacted>"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "empty"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/api/v2/wallet"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "application/json"
+          },
+          {
+            "name": "cache-control",
+            "value": "no-store"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048352,
+      "lastUrl": "http://localhost:5177/api/v2/wallet",
+      "method": "GET",
+      "path": "/api/v2/wallet",
+      "probe": {
+        "at": 1796728051038,
+        "how": "verified",
+        "samples": {
+          "lenWith": 22,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 3
+      },
+      "types": {
+        "xmlhttprequest": 3
+      },
+      "session": {
+        "at": 1796728051038,
+        "how": "verified",
+        "samples": {
+          "lenWith": 22,
+          "lenWithout": 26,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 401
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered 401; with one it answered 200."
+      },
+      "inDegree": 1,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 0
+      },
+      "count": 1,
+      "examples": [
+        "/favicon.ico"
+      ],
+      "firstSeen": 1796728047396,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/favicon.ico",
+      "kind": "static",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "no-cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "image"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/favicon.ico"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 404
+      },
+      "lastSeen": 1796728047396,
+      "lastUrl": "http://localhost:5177/favicon.ico",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "probe": null,
+      "queryKeys": [],
+      "statuses": {
+        "404": 1
+      },
+      "types": {
+        "image": 1
+      },
+      "session": {
+        "verdict": "unknown",
+        "how": "observed",
+        "why": "No successful response seen yet."
+      },
+      "inDegree": 0,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 1,
+        "withSession": 0
+      },
+      "count": 1,
+      "examples": [
+        "/login?next=/account"
+      ],
+      "firstSeen": 1796728047636,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/login",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/products/202"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/login?next=/account"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047636,
+      "lastUrl": "http://localhost:5177/login?next=/account",
+      "method": "GET",
+      "path": "/login",
+      "probe": {
+        "at": 1796728050351,
+        "how": "verified",
+        "samples": {
+          "lenWith": 484,
+          "lenWithout": 484,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [
+        "next"
+      ],
+      "statuses": {
+        "200": 1
+      },
+      "types": {
+        "main_frame": 1
+      },
+      "session": {
+        "at": 1796728050351,
+        "how": "verified",
+        "samples": {
+          "lenWith": 484,
+          "lenWithout": 484,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 1,
+      "outDegree": 1
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 1
+      },
+      "count": 1,
+      "examples": [
+        "/orders/7001"
+      ],
+      "firstSeen": 1796728047892,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/orders/:id",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/orders/7001"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047892,
+      "lastUrl": "http://localhost:5177/orders/7001",
+      "method": "GET",
+      "path": "/orders/:id",
+      "probe": {
+        "at": 1796728051298,
+        "how": "verified",
+        "samples": {
+          "lenWith": 409,
+          "lenWithout": 0,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": "redirect"
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered with a redirect (likely to login); with one it answered 200."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 1
+      },
+      "types": {
+        "main_frame": 1
+      },
+      "session": {
+        "at": 1796728051298,
+        "how": "verified",
+        "samples": {
+          "lenWith": 409,
+          "lenWithout": 0,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": "redirect"
+        },
+        "verdict": "enforced",
+        "why": "Without a session it answered with a redirect (likely to login); with one it answered 200."
+      },
+      "inDegree": 1,
+      "outDegree": 2
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 2,
+        "withSession": 0
+      },
+      "count": 2,
+      "examples": [
+        "/products"
+      ],
+      "firstSeen": 1796728047435,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/products",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/products/101"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/products"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047528,
+      "lastUrl": "http://localhost:5177/products",
+      "method": "GET",
+      "path": "/products",
+      "probe": {
+        "at": 1796728049652,
+        "how": "verified",
+        "samples": {
+          "lenWith": 442,
+          "lenWithout": 442,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 2
+      },
+      "types": {
+        "main_frame": 2
+      },
+      "session": {
+        "at": 1796728049652,
+        "how": "verified",
+        "samples": {
+          "lenWith": 442,
+          "lenWithout": 442,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 2,
+      "outDegree": 2
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 2,
+        "withSession": 0
+      },
+      "count": 2,
+      "examples": [
+        "/products/101",
+        "/products/202"
+      ],
+      "firstSeen": 1796728047491,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/products/:id",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/products"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/products/202"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/html"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728047576,
+      "lastUrl": "http://localhost:5177/products/202",
+      "method": "GET",
+      "path": "/products/:id",
+      "probe": {
+        "at": 1796728049791,
+        "how": "verified",
+        "samples": {
+          "lenWith": 443,
+          "lenWithout": 443,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "queryKeys": [],
+      "statuses": {
+        "200": 2
+      },
+      "types": {
+        "main_frame": 2
+      },
+      "session": {
+        "at": 1796728049791,
+        "how": "verified",
+        "samples": {
+          "lenWith": 443,
+          "lenWithout": 443,
+          "withSession": 200,
+          "withSessionAgain": 200,
+          "without": 200
+        },
+        "verdict": "open",
+        "why": "Identical response with and without a session."
+      },
+      "inDegree": 1,
+      "outDegree": 4
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 6,
+        "withSession": 4
+      },
+      "count": 10,
+      "examples": [
+        "/static/app.js"
+      ],
+      "firstSeen": 1796728047374,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/static/app.js",
+      "kind": "static",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "*/*"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "no-cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "script"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/static/app.js"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/javascript"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048346,
+      "lastUrl": "http://localhost:5177/static/app.js",
+      "method": "GET",
+      "path": "/static/app.js",
+      "probe": null,
+      "queryKeys": [],
+      "statuses": {
+        "200": 10
+      },
+      "types": {
+        "script": 10
+      },
+      "session": {
+        "verdict": "open",
+        "how": "observed",
+        "why": "Answered 2xx to a request that carried no cookie or token."
+      },
+      "inDegree": 0,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 6,
+        "withSession": 4
+      },
+      "count": 10,
+      "examples": [
+        "/static/site.css"
+      ],
+      "firstSeen": 1796728047373,
+      "host": "localhost:5177",
+      "key": "GET localhost:5177/static/site.css",
+      "kind": "static",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "Accept",
+            "value": "text/css,*/*;q=0.1"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "no-cors"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "style"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          },
+          {
+            "name": "Cookie",
+            "value": "<redacted>"
+          }
+        ],
+        "url": "http://localhost:5177/static/site.css"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "content-type",
+            "value": "text/css"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:28 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 200
+      },
+      "lastSeen": 1796728048346,
+      "lastUrl": "http://localhost:5177/static/site.css",
+      "method": "GET",
+      "path": "/static/site.css",
+      "probe": null,
+      "queryKeys": [],
+      "statuses": {
+        "200": 10
+      },
+      "types": {
+        "stylesheet": 10
+      },
+      "session": {
+        "verdict": "open",
+        "how": "observed",
+        "why": "Answered 2xx to a request that carried no cookie or token."
+      },
+      "inDegree": 0,
+      "outDegree": 0
+    },
+    {
+      "auth": {
+        "denied": 0,
+        "okWithout": 0,
+        "withSession": 0
+      },
+      "count": 1,
+      "examples": [
+        "/login"
+      ],
+      "firstSeen": 1796728047777,
+      "host": "localhost:5177",
+      "key": "POST localhost:5177/login",
+      "kind": "page",
+      "lastRequest": {
+        "headers": [
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "name": "Origin",
+            "value": "http://localhost:5177"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          },
+          {
+            "name": "Upgrade-Insecure-Requests",
+            "value": "1"
+          },
+          {
+            "name": "User-Agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36"
+          },
+          {
+            "name": "Accept",
+            "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+          },
+          {
+            "name": "Sec-Fetch-Site",
+            "value": "same-origin"
+          },
+          {
+            "name": "Sec-Fetch-Mode",
+            "value": "navigate"
+          },
+          {
+            "name": "Sec-Fetch-User",
+            "value": "?1"
+          },
+          {
+            "name": "Sec-Fetch-Dest",
+            "value": "document"
+          },
+          {
+            "name": "Referer",
+            "value": "http://localhost:5177/login?next=/account"
+          },
+          {
+            "name": "Accept-Encoding",
+            "value": "gzip, deflate, br, zstd"
+          },
+          {
+            "name": "Accept-Language",
+            "value": "en-US,en;q=0.9"
+          }
+        ],
+        "url": "http://localhost:5177/login"
+      },
+      "lastResponse": {
+        "headers": [
+          {
+            "name": "location",
+            "value": "/account"
+          },
+          {
+            "name": "set-cookie",
+            "value": "<redacted>"
+          },
+          {
+            "name": "Date",
+            "value": "Tue, 08 Dec 2026 11:07:27 GMT"
+          },
+          {
+            "name": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "name": "Keep-Alive",
+            "value": "timeout=5"
+          },
+          {
+            "name": "Transfer-Encoding",
+            "value": "chunked"
+          }
+        ],
+        "status": 302
+      },
+      "lastSeen": 1796728047777,
+      "lastUrl": "http://localhost:5177/login",
+      "method": "POST",
+      "path": "/login",
+      "probe": null,
+      "probeSkipped": "POST is not replayed, it could change data. Verdict comes from browsing.",
+      "queryKeys": [],
+      "statuses": {
+        "302": 1
+      },
+      "types": {
+        "main_frame": 1
+      },
+      "session": {
+        "verdict": "unknown",
+        "how": "observed",
+        "why": "No successful response seen yet."
+      },
+      "inDegree": 1,
+      "outDegree": 1
+    }
+  ],
+  "edges": [
+    {
+      "count": 1,
+      "from": "GET localhost:5177/",
+      "kind": "call",
+      "to": "GET localhost:5177/api/greeting"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/",
+      "kind": "call",
+      "to": "GET localhost:5177/api/products"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/",
+      "kind": "call",
+      "to": "GET localhost:5177/favicon.ico"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/",
+      "kind": "navigation",
+      "to": "GET localhost:5177/products"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/",
+      "kind": "call",
+      "to": "GET localhost:5177/static/app.js"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/",
+      "kind": "call",
+      "to": "GET localhost:5177/static/site.css"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/account",
+      "kind": "navigation",
+      "to": "GET localhost:5177/account/settings"
+    },
+    {
+      "count": 3,
+      "from": "GET localhost:5177/account",
+      "kind": "call",
+      "to": "GET localhost:5177/api/me"
+    },
+    {
+      "count": 3,
+      "from": "GET localhost:5177/account",
+      "kind": "call",
+      "to": "GET localhost:5177/api/orders"
+    },
+    {
+      "count": 3,
+      "from": "GET localhost:5177/account",
+      "kind": "call",
+      "to": "GET localhost:5177/api/token"
+    },
+    {
+      "count": 3,
+      "from": "GET localhost:5177/account",
+      "kind": "call",
+      "to": "GET localhost:5177/api/v2/wallet"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/account",
+      "kind": "redirect",
+      "to": "GET localhost:5177/login"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/account",
+      "kind": "navigation",
+      "to": "GET localhost:5177/orders/:id"
+    },
+    {
+      "count": 3,
+      "from": "GET localhost:5177/account",
+      "kind": "call",
+      "to": "GET localhost:5177/static/app.js"
+    },
+    {
+      "count": 3,
+      "from": "GET localhost:5177/account",
+      "kind": "call",
+      "to": "GET localhost:5177/static/site.css"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/account/settings",
+      "kind": "navigation",
+      "to": "GET localhost:5177/account"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/login",
+      "kind": "call",
+      "to": "GET localhost:5177/static/app.js"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/login",
+      "kind": "call",
+      "to": "GET localhost:5177/static/site.css"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/login",
+      "kind": "navigation",
+      "to": "POST localhost:5177/login"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/orders/:id",
+      "kind": "navigation",
+      "to": "GET localhost:5177/account"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/orders/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/api/orders/:id"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/orders/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/static/app.js"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/orders/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/static/site.css"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products",
+      "kind": "call",
+      "to": "GET localhost:5177/api/products"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products",
+      "kind": "navigation",
+      "to": "GET localhost:5177/products/:id"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products",
+      "kind": "call",
+      "to": "GET localhost:5177/static/app.js"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products",
+      "kind": "call",
+      "to": "GET localhost:5177/static/site.css"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/products/:id",
+      "kind": "navigation",
+      "to": "GET localhost:5177/account"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/api/products/:id"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/api/reviews"
+    },
+    {
+      "count": 1,
+      "from": "GET localhost:5177/products/:id",
+      "kind": "navigation",
+      "to": "GET localhost:5177/products"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/static/app.js"
+    },
+    {
+      "count": 2,
+      "from": "GET localhost:5177/products/:id",
+      "kind": "call",
+      "to": "GET localhost:5177/static/site.css"
+    },
+    {
+      "count": 1,
+      "from": "POST localhost:5177/login",
+      "kind": "redirect",
+      "to": "GET localhost:5177/account"
+    }
+  ]
+}

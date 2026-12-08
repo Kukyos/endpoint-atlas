@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Endpoint Atlas</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { width: 320px; padding: 16px; }
+  h1 { font-size: 16px; font-weight: 700; margin: 0 0 12px; letter-spacing: -.01em; }
+  label { display: block; font-weight: 500; margin-bottom: 6px; }
+  .row { display: flex; gap: 8px; }
+  .row .field { flex: 1; min-width: 0; }
+  .status { margin: 14px 0; padding: 10px 12px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+  .status b { font-weight: 600; }
+  .live::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--open); margin-right: 6px; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  .err { color: var(--open); margin: 6px 0 0; }
+  .wide { width: 100%; }
+  .hint { font-size: 12.5px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+  <h1>Endpoint Atlas</h1>
+  <label for="domain">Domain to record</label>
+  <div class="row">
+    <input id="domain" class="field" placeholder="app.example.com" spellcheck="false" autocomplete="off">
+    <button id="toggle" class="btn primary">Start</button>
+  </div>
+  <p id="err" class="err" hidden></p>
+  <div class="status" id="status">Not recording.</div>
+  <button id="open" class="btn wide">Open map</button>
+  <p class="hint muted">Subdomains are included. Browse the site normally, log in and out, and every endpoint it touches is recorded.</p>
+<script src="popup.js" type="module"></script>
+</body>
+</html>
